@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">VideoTools — Herramientas de edición de video gratis sin marca de agua</title>
+<meta name="description" id="page-desc" content="Edita videos gratis en tu navegador: cortar, comprimir, convertir, quitar audio, unir videos y más. Sin marca de agua, sin límite de calidad, sin registro.">
+<meta name="keywords" content="editar video online gratis, cortar video sin marca de agua, comprimir video gratis, convertir video online, herramientas video gratis">
+<meta name="robots" content="index, follow">
+<link rel="canonical" id="page-canonical" href="https://videotools.app/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" id="og-title" content="VideoTools — Edición de video gratis sin marca de agua">
+<meta property="og:description" id="og-desc" content="8 herramientas de video en tu navegador. Sin subir archivos, sin marca de agua, calidad original.">
+<meta property="og:url" id="og-url" content="https://videotools.app/">
+<meta property="og:site_name" content="VideoTools">
+
+<!-- Schema.org WebApplication -->
+<script type="application/ld+json" id="schema-main">{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"VideoTools",
+  "url":"https://videotools.app",
+  "description":"Herramientas gratuitas de edición de video online sin marca de agua. Cortar, comprimir, convertir, unir videos y más.",
+  "applicationCategory":"MultimediaApplication",
+  "operatingSystem":"Web",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "featureList":["Cortar video","Comprimir video","Convertir formato","Quitar audio","Unir videos","Recortar video","Cambiar resolución","Cambiar velocidad"]
+}</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070d;--surface:#0f0f18;--card:#12121c;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--accent:#00e5ff;--accent2:#ff3d6b;--accent3:#a259ff;--green:#00ff88;--yellow:#ffd60a;--text:#e8e8f2;--muted:#5a5a72;--muted2:#8888a0}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden;min-height:100vh}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.4}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.85rem 2.5rem;background:rgba(7,7,13,0.93);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);gap:1rem}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:3px;color:#fff;text-decoration:none;cursor:pointer;flex-shrink:0}
+.logo span{color:var(--accent)}
+.nav-tools{display:flex;gap:.3rem;flex-wrap:wrap}
+.nav-tool-btn{background:none;border:1px solid var(--border);color:var(--muted2);font-family:'DM Sans',sans-serif;font-size:.75rem;font-weight:500;padding:.38rem .8rem;border-radius:6px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.nav-tool-btn:hover,.nav-tool-btn.active{background:rgba(0,229,255,.1);border-color:rgba(0,229,255,.4);color:var(--accent)}
+
+/* ── HOME PAGE ── */
+#page-home{display:block}
+.hero{padding:5rem 2.5rem 3.5rem;text-align:center;position:relative;overflow:hidden}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none}
+.orb1{width:520px;height:520px;background:rgba(0,229,255,.07);top:-200px;left:-120px}
+.orb2{width:420px;height:420px;background:rgba(162,89,255,.07);top:-160px;right:-100px}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.2rem,9vw,7.5rem);line-height:.92;letter-spacing:1px;margin-bottom:1.2rem}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--accent)}
+.hero-sub{color:var(--muted2);max-width:580px;margin:0 auto 1rem;font-size:1.05rem;font-weight:300;line-height:1.7}
+.hero-sub strong{color:var(--text);font-weight:600}
+.badge-row{display:flex;gap:.55rem;justify-content:center;flex-wrap:wrap;margin:1.5rem 0 3.5rem}
+.badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.04);border:1px solid var(--border2);color:var(--muted2);padding:.3rem .85rem;border-radius:100px;font-size:.74rem;font-family:'JetBrains Mono',monospace}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:blink 2s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* HOME TOOLS GRID */
+.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.2rem;max-width:1100px;margin:0 auto;padding:0 2rem 2rem}
+.home-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem;cursor:pointer;text-decoration:none;color:inherit;display:block;transition:all .25s;position:relative;overflow:hidden}
+.home-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 65%,rgba(0,229,255,.04));pointer-events:none}
+.home-card:hover{border-color:rgba(0,229,255,.35);transform:translateY(-4px);box-shadow:0 16px 50px rgba(0,0,0,.4),0 0 25px rgba(0,229,255,.07)}
+.hc-icon{font-size:2rem;margin-bottom:1rem;display:block}
+.hc-tag{font-size:.68rem;font-family:'JetBrains Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;padding:.25rem .65rem;border-radius:4px;display:inline-block;margin-bottom:.7rem;font-weight:700}
+.tag-free{background:rgba(0,255,136,.1);color:var(--green)}
+.tag-hd{background:rgba(0,229,255,.1);color:var(--accent)}
+.tag-new{background:rgba(162,89,255,.15);color:var(--accent3)}
+.home-card h2{font-size:1.1rem;font-weight:700;margin-bottom:.5rem}
+.home-card p{color:var(--muted2);font-size:.85rem;line-height:1.6;margin-bottom:1.1rem}
+.hc-features{list-style:none;display:flex;flex-direction:column;gap:.3rem}
+.hc-features li{font-size:.8rem;color:var(--muted2);display:flex;align-items:center;gap:.45rem}
+.hc-features li::before{content:'✓';color:var(--green);font-weight:700;font-size:.72rem;flex-shrink:0}
+.hc-arrow{position:absolute;top:1.6rem;right:1.6rem;color:var(--muted);font-size:1.1rem;transition:all .2s}
+.home-card:hover .hc-arrow{color:var(--accent);transform:translate(3px,-3px)}
+
+/* WHY SECTION */
+.why-section{max-width:1100px;margin:0 auto;padding:4rem 2rem}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:.8rem}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,4vw,3.8rem);line-height:1;margin-bottom:1rem}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;margin-top:2.5rem}
+.why-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+.why-card .wc-icon{font-size:1.8rem;margin-bottom:.8rem}
+.why-card h3{font-size:1rem;font-weight:700;margin-bottom:.4rem}
+.why-card p{color:var(--muted2);font-size:.85rem;line-height:1.6}
+
+/* COMPARISON TABLE */
+.compare-section{max-width:1100px;margin:0 auto;padding:2rem 2rem 4rem}
+.vs-table{width:100%;border-collapse:collapse;border-radius:12px;overflow:hidden;border:1px solid var(--border);margin-top:2rem}
+.vs-table th{padding:1rem 1.4rem;text-align:left;font-size:.8rem;font-family:'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase;color:var(--muted2);background:var(--surface)}
+.vs-table th:nth-child(2){color:var(--accent2)}
+.vs-table th:nth-child(3){color:var(--accent)}
+.vs-table td{padding:.9rem 1.4rem;border-top:1px solid var(--border);font-size:.88rem}
+.vs-table tr:hover td{background:rgba(255,255,255,.015)}
+.vs-table td:nth-child(2){color:var(--accent2);opacity:.85}
+.vs-table td:nth-child(3){color:var(--green);font-weight:600}
+
+/* ── TOOL PAGE ── */
+#page-tool{display:none}
+.breadcrumb{max-width:920px;margin:0 auto;padding:1.2rem 2rem .2rem;display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--muted2)}
+.breadcrumb a{color:var(--muted2);text-decoration:none;transition:color .2s}
+.breadcrumb a:hover{color:var(--accent)}
+.breadcrumb span{color:var(--muted)}
+
+.workspace{max-width:920px;margin:0 auto;padding:0 2rem 4rem}
+.tool-panel{display:none;animation:panelIn .3s ease both}
+.tool-panel.active{display:block}
+@keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* Tool SEO header */
+.tool-seo-header{margin-bottom:2rem}
+.tool-seo-header h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,5vw,3.5rem);line-height:1;margin-bottom:.5rem}
+.tool-seo-header .tool-desc-seo{color:var(--muted2);font-size:.95rem;max-width:600px;line-height:1.7;margin-bottom:1rem}
+.tool-kw-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.tool-kw-tag{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted2);font-size:.72rem;padding:.2rem .65rem;border-radius:4px;font-family:'JetBrains Mono',monospace}
+
+/* Drop zone */
+.dropzone{border:2px dashed rgba(0,229,255,.22);border-radius:16px;padding:3rem 2rem;text-align:center;cursor:pointer;transition:all .25s;background:rgba(0,229,255,.02);position:relative;overflow:hidden}
+.dropzone:hover,.dropzone.drag{border-color:rgba(0,229,255,.6);background:rgba(0,229,255,.05)}
+.dropzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.dz-icon{font-size:2.8rem;margin-bottom:.8rem;display:block}
+.dz-title{font-size:1.05rem;font-weight:600;margin-bottom:.35rem}
+.dz-sub{color:var(--muted2);font-size:.83rem}
+.dz-sub span{color:var(--accent);font-weight:600}
+
+/* File info */
+.file-info{display:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.4rem;margin-top:1rem;align-items:center;gap:1rem}
+.file-info.show{display:flex}
+.fi-icon{font-size:1.8rem;flex-shrink:0}
+.fi-name{font-weight:600;font-size:.9rem;word-break:break-all}
+.fi-meta{color:var(--muted2);font-size:.77rem;font-family:'JetBrains Mono',monospace;margin-top:.2rem}
+.fi-remove{margin-left:auto;background:none;border:none;color:var(--muted2);font-size:1.2rem;cursor:pointer;transition:color .2s;flex-shrink:0}
+.fi-remove:hover{color:var(--accent2)}
+
+/* Video preview */
+.video-preview-wrap{margin-top:1rem;border-radius:12px;overflow:hidden;background:#000;display:none}
+.video-preview-wrap.show{display:block}
+.video-preview-wrap video{width:100%;max-height:300px;display:block}
+
+/* Controls */
+.controls-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.7rem;margin-top:1.4rem}
+.ctrl-title{font-size:.68rem;font-family:'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:var(--muted2);margin-bottom:1.1rem}
+.ctrl-row{display:flex;align-items:center;gap:1rem;margin-bottom:1.1rem;flex-wrap:wrap}
+.ctrl-row:last-child{margin-bottom:0}
+.ctrl-label{font-size:.85rem;color:var(--muted2);min-width:120px;font-weight:500}
+.ctrl-input{background:var(--surface);border:1px solid var(--border2);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:.88rem;padding:.48rem .85rem;border-radius:8px;outline:none;transition:border-color .2s}
+.ctrl-input:focus{border-color:rgba(0,229,255,.5)}
+.ctrl-input[type=range]{width:180px;accent-color:var(--accent);cursor:pointer}
+.ctrl-value{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--accent);min-width:42px}
+.ctrl-select{background:var(--surface);border:1px solid var(--border2);color:var(--text);font-family:'DM Sans',sans-serif;font-size:.85rem;padding:.48rem .85rem;border-radius:8px;outline:none;cursor:pointer}
+.ctrl-select:focus{border-color:rgba(0,229,255,.5)}
+.time-inputs{display:flex;gap:.5rem;align-items:center}
+.time-sep{color:var(--muted);font-size:.88rem}
+.tip-box{background:rgba(0,229,255,.04);border:1px solid rgba(0,229,255,.14);border-radius:8px;padding:.75rem 1rem;font-size:.8rem;color:var(--muted2);margin-top:.5rem}
+.tip-box strong{color:var(--accent)}
+
+/* Action button */
+.action-btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--accent);color:#000;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.95rem;padding:.8rem 2rem;border-radius:10px;border:none;cursor:pointer;transition:all .25s;box-shadow:0 0 22px rgba(0,229,255,.22);margin-top:1.4rem;width:100%;justify-content:center}
+.action-btn:hover{transform:translateY(-2px);box-shadow:0 0 38px rgba(0,229,255,.4)}
+.action-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* Progress */
+.progress-wrap{margin-top:1.4rem;display:none}
+.progress-wrap.show{display:block}
+.progress-bar-bg{background:var(--surface);border-radius:100px;height:5px;overflow:hidden;margin-bottom:.5rem}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent3));border-radius:100px;transition:width .3s ease;width:0%}
+.progress-label{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--muted2)}
+
+/* Log */
+.log-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;margin-top:.9rem;max-height:110px;overflow-y:auto;display:none}
+.log-box.show{display:block}
+.log-line{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted2);line-height:1.8}
+.log-line.ok{color:var(--green)}
+.log-line.err{color:var(--accent2)}
+
+/* Result */
+.result-box{display:none;margin-top:1.4rem;background:rgba(0,255,136,.04);border:1px solid rgba(0,255,136,.22);border-radius:14px;padding:1.7rem;text-align:center}
+.result-box.show{display:block;animation:panelIn .4s ease}
+.result-icon{font-size:2.2rem;margin-bottom:.6rem}
+.result-title{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;color:var(--green);margin-bottom:.35rem}
+.result-meta{color:var(--muted2);font-size:.82rem;font-family:'JetBrains Mono',monospace;margin-bottom:1.1rem}
+.result-video{width:100%;max-height:240px;border-radius:10px;margin-bottom:1.1rem;display:none}
+.download-btn{display:inline-flex;align-items:center;gap:.55rem;background:var(--green);color:#000;font-weight:700;font-size:.9rem;padding:.7rem 1.8rem;border-radius:10px;text-decoration:none;transition:all .2s}
+.download-btn:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(0,255,136,.4)}
+.new-file-btn{display:inline-flex;align-items:center;gap:.45rem;background:none;border:1px solid var(--border2);color:var(--muted2);font-size:.85rem;padding:.6rem 1.3rem;border-radius:10px;cursor:pointer;margin-left:.7rem;font-family:'DM Sans',sans-serif;transition:all .2s}
+.new-file-btn:hover{color:var(--text)}
+
+/* Compare cards */
+.compare-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem}
+.compare-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center}
+.cc-label{font-size:.7rem;font-family:'JetBrains Mono',monospace;color:var(--muted2);text-transform:uppercase;letter-spacing:1px;margin-bottom:.35rem}
+.cc-value{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;color:var(--text)}
+.compare-card.saved .cc-value{color:var(--green)}
+
+/* Merge */
+.merge-list{display:flex;flex-direction:column;gap:.45rem;margin-top:.8rem}
+.merge-item{display:flex;align-items:center;gap:.8rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.65rem 1rem;font-size:.83rem}
+.mi-num{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--accent);min-width:22px;font-weight:700}
+.mi-name{flex:1;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mi-size{font-family:'JetBrains Mono',monospace;font-size:.73rem;color:var(--muted2);flex-shrink:0}
+.merge-remove{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.95rem;transition:color .2s}
+.merge-remove:hover{color:var(--accent2)}
+.add-merge-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;background:none;border:2px dashed rgba(0,229,255,.18);color:var(--muted2);font-family:'DM Sans',sans-serif;font-size:.85rem;padding:.75rem;border-radius:10px;cursor:pointer;width:100%;transition:all .2s;position:relative}
+.add-merge-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.add-merge-btn:hover{border-color:rgba(0,229,255,.45);color:var(--accent)}
+
+/* FAQ inside tool page */
+.tool-faq{margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid var(--border)}
+.tool-faq h2{font-family:'Bebas Neue',sans-serif;font-size:2rem;margin-bottom:1.2rem}
+.faq-list{display:flex;flex-direction:column;gap:1px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.faq-item{background:var(--card);border-bottom:1px solid var(--border)}
+.faq-item:last-child{border-bottom:none}
+.faq-q{width:100%;background:none;border:none;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:500;padding:1.2rem 1.6rem;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:background .2s}
+.faq-q:hover{background:rgba(255,255,255,.02)}
+.faq-icon{color:var(--accent);font-size:1.2rem;transition:transform .3s;flex-shrink:0}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .25s;color:var(--muted2);font-size:.88rem;line-height:1.7;padding:0 1.6rem}
+.faq-item.open .faq-a{max-height:220px;padding:0 1.6rem 1.2rem}
+
+/* Related tools */
+.related-tools{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
+.related-tools h2{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;margin-bottom:1.2rem}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.8rem}
+.related-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem;cursor:pointer;transition:all .2s;text-align:center}
+.related-card:hover{border-color:rgba(0,229,255,.35);transform:translateY(-2px)}
+.related-card .rc-icon{font-size:1.5rem;margin-bottom:.4rem}
+.related-card .rc-name{font-size:.85rem;font-weight:600;color:var(--text)}
+
+/* Footer */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.82rem;color:var(--muted2);position:relative;z-index:1}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:2px;color:#fff}
+.footer-logo span{color:var(--accent)}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{color:var(--muted2);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--text)}
+
+/* Loading */
+#ffmpeg-loading{position:fixed;inset:0;background:var(--bg);z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;transition:opacity .5s}
+.loading-logo{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;letter-spacing:4px}
+.loading-logo span{color:var(--accent)}
+.loading-bar-bg{width:260px;height:4px;background:var(--surface);border-radius:100px;overflow:hidden}
+.loading-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent3));width:0%;transition:width .4s;border-radius:100px}
+.loading-status{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--muted2);text-align:center;max-width:280px}
+
+/* Responsive */
+@media(max-width:768px){
+  nav{padding:.8rem 1.2rem}
+  .nav-tools{display:none}
+  .hero{padding:3.5rem 1.2rem 2.5rem}
+  .home-grid{padding:0 1.2rem 1.5rem}
+  .workspace{padding:0 1.2rem 3rem}
+  .why-section,.compare-section{padding:2.5rem 1.2rem}
+  .breadcrumb{padding:1rem 1.2rem .2rem}
+  .ctrl-row{flex-direction:column;align-items:flex-start}
+  .ctrl-input[type=range]{width:100%}
+  footer{flex-direction:column;text-align:center}
+  .footer-links{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="ffmpeg-loading">
+  <div class="loading-logo">Video<span>Tools</span></div>
+  <div class="loading-bar-bg"><div class="loading-bar" id="load-bar"></div></div>
+  <div class="loading-status" id="load-status">Iniciando motor de procesamiento de video...</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="goHome()">Video<span>Tools</span></div>
+  <div class="nav-tools">
+    <button class="nav-tool-btn" onclick="goTool('cut')">✂️ Cortar</button>
+    <button class="nav-tool-btn" onclick="goTool('compress')">📦 Comprimir</button>
+    <button class="nav-tool-btn" onclick="goTool('convert')">🔄 Convertir</button>
+    <button class="nav-tool-btn" onclick="goTool('mute')">🔇 Audio</button>
+    <button class="nav-tool-btn" onclick="goTool('merge')">🔗 Unir</button>
+    <button class="nav-tool-btn" onclick="goTool('crop')">📐 Crop</button>
+    <button class="nav-tool-btn" onclick="goTool('resolution')">🖥️ Resolución</button>
+    <button class="nav-tool-btn" onclick="goTool('speed')">⚡ Velocidad</button>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════
+     HOME PAGE
+════════════════════════════════ -->
+<div id="page-home">
+  <div class="hero">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <h1>EDITA TUS<br>VIDEOS <em>GRATIS</em><br>SIN LÍMITES</h1>
+    <p class="hero-sub">
+      Todo lo que otros sitios te cobran o degradan a 720p —
+      aquí lo hacemos <strong>gratis, en calidad original</strong>, sin marca de agua y sin registrarte.
+    </p>
+    <div class="badge-row">
+      <span class="badge"><span class="dot"></span>100% en tu navegador</span>
+      <span class="badge"><span class="dot"></span>Sin subir a servidores</span>
+      <span class="badge"><span class="dot"></span>Calidad original conservada</span>
+      <span class="badge"><span class="dot"></span>Sin marca de agua</span>
+      <span class="badge"><span class="dot"></span>Sin registro</span>
+    </div>
+  </div>
+
+  <!-- TOOLS GRID -->
+  <div class="home-grid">
+
+    <div class="home-card" onclick="goTool('cut')">
+      <span class="hc-arrow">↗</span>
+      <span class="hc-icon">✂️</span>
+      <span class="hc-tag tag-free">GRATIS</span>
+      <h2>Cortar video online gratis</h2>
+      <p>Selecciona inicio y fin con precisión de fotograma. Sin recompresión — calidad y tamaño originales.</p>
+      <ul class="hc-features">
+        <li>Corte sin recompresión (stream copy)</li>
+        <li>Precisión a nivel de fotograma</li>
+        <li>MP4, MKV, MOV, AVI, WebM</li>
+      </ul>
+    </div>
+
+    <div class="home-card" onclick="goTool('compress')">
+      <span class="hc-arrow">↗</span>
+      <span class="hc-icon">📦</span>
+      <span class="hc-tag tag-free">GRATIS</span>
+      <h2>Comprimir video sin perder calidad</h2>
+      <p>Reduce el tamaño del archivo con control total de calidad (CRF). Sin degradación forzada.</p>
+      <ul class="hc-features">
+        <li>Control manual de calidad CRF</li>
+        <li>H.264 y H.265/HEVC</li>
+        <li>Estimación de tamaño antes de procesar</li>
+      </ul>
+    </div>
+
+    <div class="home-card" onclick="goTool('convert')">
+      <span class="hc-arrow">↗</span>
+      <span class="hc-icon">🔄</span>
+      <span class="hc-tag tag-free">GRATIS</span>
+      <h2>Convertir video gratis a MP4, MKV, WebM</h2>
+      <p>Convierte entre cualquier formato. Extrae audio a MP3, AAC, WAV. Crea GIFs animados.</p>
+      <ul class="hc-features">
+        <li>MP4, MKV, MOV, WebM, AVI, GIF</li>
+        <li>Extrae audio: MP3, AAC, WAV, FLAC</li>
+        <li>Sin pérdida de calidad innecesaria</li>
+      </ul>
+    </div>
+
+    <div class="home-card" onclick="goTool('mute')">
+      <span class="hc-arrow">↗</span>
+      <span class="hc-icon">🔇</span>
+      <span class="hc-tag tag-free">GRATIS</span>
+      <h2>Quitar o extraer audio de video</h2>
+      <p>Silencia un video completamente sin recomprimir, o extrae el audio por separado.</p>
+      <ul class="hc-features">
+        <li>Silenciar sin recomprimir el video</li>
+        <li>Extraer audio en MP3, AAC o WAV</li>
+        <li>Proceso instantáneo</li>
+      </ul>
+    </div>
+
+    <div class="home-card" onclick="goTool('merge')">
+      <span class="hc-arrow">↗</span>
+      <span class="hc-icon">🔗</span>
+      <span class="hc-tag tag-free">GRATIS</span>
+      <h2>Unir videos online gratis</h2>
+      <p>Combina múltiples clips en un solo archivo. Ordénalos como quieras antes de procesar.</p>
+      <ul class="hc-features">
+        <li>Hasta 20 clips por operación</li>
+        <li>Sin transiciones forzadas</li>
+        <li>Calidad original conservada</li>
+      </ul>
+    </div>
+
+    <div class="home-card" onclick="goTool('crop')">
+      <span class="hc-arrow">↗</span>
+      <span class="hc-icon">📐</span>
+      <span class="hc-tag tag-hd">HD/4K</span>
+      <h2>Recortar video (crop) online</h2>
+      <p>Cambia el encuadre: 9:16 para Reels, 1:1 para Instagram, 16:9 para YouTube o píxeles exactos.</p>
+      <ul class="hc-features">
+        <li>Presets: 9:16, 1:1, 16:9, 4:3, 21:9</li>
+        <li>Coordenadas personalizadas</li>
+        <li>Compatible con 4K</li>
+      </ul>
+    </div>
+
+    <div class="home-card" onclick="goTool('resolution')">
+      <span class="hc-arrow">↗</span>
+      <span class="hc-icon">🖥️</span>
+      <span class="hc-tag tag-hd">HD/4K</span>
+      <h2>Cambiar resolución de video gratis</h2>
+      <p>Escala a 4K, 1080p, 720p o cualquier resolución personalizada. Sin límite artificial.</p>
+      <ul class="hc-features">
+        <li>Hasta 4K UHD (3840×2160)</li>
+        <li>Algoritmos: Lanczos, Bicúbico</li>
+        <li>Control de calidad manual</li>
+      </ul>
+    </div>
+
+    <div class="home-card" onclick="goTool('speed')">
+      <span class="hc-arrow">↗</span>
+      <span class="hc-icon">⚡</span>
+      <span class="hc-tag tag-new">NUEVO</span>
+      <h2>Cambiar velocidad de video gratis</h2>
+      <p>Crea slow motion, timelapses o ajusta la duración exacta. El audio se ajusta automáticamente.</p>
+      <ul class="hc-features">
+        <li>0.25× hasta 4× de velocidad</li>
+        <li>Audio con pitch corregido</li>
+        <li>Vista previa de duración</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- WHY SECTION -->
+  <div class="why-section">
+    <p class="section-label">// por qué videotools</p>
+    <h2 class="section-title">LO QUE OTROS<br>TE COBRAN, AQUÍ ES GRATIS</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="wc-icon">🔒</div>
+        <h3>Tu video nunca sale de tu dispositivo</h3>
+        <p>Procesamos con FFmpeg.wasm directamente en tu navegador. Tu archivo nunca se sube a ningún servidor.</p>
+      </div>
+      <div class="why-card">
+        <div class="wc-icon">🎯</div>
+        <h3>Calidad original, siempre</h3>
+        <p>Sin el truco de bajar a 720p para forzarte a pagar. Descarga en la misma resolución con la que subiste.</p>
+      </div>
+      <div class="why-card">
+        <div class="wc-icon">🚫</div>
+        <h3>Cero marcas de agua</h3>
+        <p>No añadimos nuestro logo ni ninguna marca. El video que descargas es exactamente tu video editado.</p>
+      </div>
+      <div class="why-card">
+        <div class="wc-icon">⚡</div>
+        <h3>Sin registro ni esperas</h3>
+        <p>Sin crear cuenta, sin verificar email, sin esperar en cola. Entra, edita, descarga.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <div class="compare-section">
+    <p class="section-label">// comparación</p>
+    <h2 class="section-title">VIDEOTOOLS VS<br>LA COMPETENCIA</h2>
+    <table class="vs-table">
+      <thead>
+        <tr>
+          <th>Característica</th>
+          <th>Otros sitios "gratis"</th>
+          <th>VideoTools ✓</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Calidad de descarga</td><td>Máximo 720p gratis</td><td>Calidad original (hasta 4K)</td></tr>
+        <tr><td>Marca de agua en el video</td><td>Sí, en versión gratuita</td><td>Nunca</td></tr>
+        <tr><td>Tus archivos en sus servidores</td><td>Sí, durante horas o días</td><td>Nunca — procesamiento local</td></tr>
+        <tr><td>Registro obligatorio</td><td>Para la mayoría de funciones</td><td>Nunca requerido</td></tr>
+        <tr><td>Límite de tamaño de archivo</td><td>50–200 MB gratis</td><td>Limitado solo por tu RAM</td></tr>
+        <tr><td>Velocidad de proceso</td><td>Lenta + publicidad</td><td>Directa, sin esperas</td></tr>
+        <tr><td>Funciones como CRF manual</td><td>Solo en plan de pago</td><td>Incluidas gratis</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<!-- /page-home -->
+
+<!-- ════════════════════════════════
+     TOOL PAGE
+════════════════════════════════ -->
+<div id="page-tool">
+  <div class="breadcrumb">
+    <a onclick="goHome()" style="cursor:pointer">VideoTools</a>
+    <span>›</span>
+    <span id="breadcrumb-tool">Herramienta</span>
+  </div>
+
+  <div class="workspace">
+
+    <!-- CUT -->
+    <div class="tool-panel" id="panel-cut">
+      <div class="tool-seo-header">
+        <h1>Cortar video online gratis sin marca de agua</h1>
+        <p class="tool-desc-seo">Recorta cualquier fragmento de tu video con precisión de fotograma. El corte se realiza sin recompresión cuando es posible, lo que significa que la calidad y el tamaño del archivo se mantienen exactamente igual al original. Compatible con MP4, MKV, MOV, AVI y WebM.</p>
+        <div class="tool-kw-tags">
+          <span class="tool-kw-tag">cortar video online</span>
+          <span class="tool-kw-tag">recortar video gratis</span>
+          <span class="tool-kw-tag">cortar video sin marca de agua</span>
+          <span class="tool-kw-tag">trim video online</span>
+        </div>
+      </div>
+      <div class="dropzone" id="dz-cut" ondragover="dzDrag(event,'cut')" ondragleave="dzLeave('cut')" ondrop="dzDrop(event,'cut')">
+        <input type="file" accept="video/*" onchange="loadFile(this,'cut')">
+        <span class="dz-icon">🎬</span>
+        <div class="dz-title">Arrastra tu video aquí</div>
+        <div class="dz-sub">o <span>haz clic para seleccionar</span> · MP4, MKV, MOV, AVI, WebM</div>
+      </div>
+      <div class="file-info" id="fi-cut">
+        <span class="fi-icon">🎬</span>
+        <div><div class="fi-name" id="fi-cut-name"></div><div class="fi-meta" id="fi-cut-meta"></div></div>
+        <button class="fi-remove" onclick="removeFile('cut')">✕</button>
+      </div>
+      <div class="video-preview-wrap" id="vp-cut"><video id="vid-cut" controls preload="metadata"></video></div>
+      <div class="controls-box" id="ctrl-cut" style="display:none">
+        <div class="ctrl-title">// configurar corte</div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Inicio</span>
+          <div class="time-inputs">
+            <input class="ctrl-input" id="cut-h1" type="number" min="0" value="0" style="width:58px">
+            <span class="time-sep">h</span>
+            <input class="ctrl-input" id="cut-m1" type="number" min="0" max="59" value="0" style="width:58px">
+            <span class="time-sep">m</span>
+            <input class="ctrl-input" id="cut-s1" type="number" min="0" max="59" step="0.1" value="0" style="width:72px">
+            <span class="time-sep">s</span>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Fin</span>
+          <div class="time-inputs">
+            <input class="ctrl-input" id="cut-h2" type="number" min="0" value="0" style="width:58px">
+            <span class="time-sep">h</span>
+            <input class="ctrl-input" id="cut-m2" type="number" min="0" max="59" value="0" style="width:58px">
+            <span class="time-sep">m</span>
+            <input class="ctrl-input" id="cut-s2" type="number" min="0" max="59" step="0.1" value="10" style="width:72px">
+            <span class="time-sep">s</span>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Modo</span>
+          <select class="ctrl-select" id="cut-mode">
+            <option value="copy">Sin recompresión (más rápido, calidad idéntica)</option>
+            <option value="encode">Recomprimir H.264 (más preciso en el punto de corte)</option>
+          </select>
+        </div>
+        <button class="action-btn" id="btn-cut" onclick="runCut()">✂️ Cortar video ahora</button>
+      </div>
+      <div class="progress-wrap" id="prog-cut"><div class="progress-bar-bg"><div class="progress-bar" id="pb-cut"></div></div><div class="progress-label" id="pl-cut">Procesando...</div></div>
+      <div class="log-box" id="log-cut"></div>
+      <div class="result-box" id="res-cut">
+        <div class="result-icon">✅</div><div class="result-title">VIDEO CORTADO</div>
+        <div class="result-meta" id="res-cut-meta"></div>
+        <video class="result-video" id="res-vid-cut" controls></video><br>
+        <a class="download-btn" id="dl-cut" download>⬇ Descargar video cortado</a>
+        <button class="new-file-btn" onclick="resetTool('cut')">+ Nuevo video</button>
+      </div>
+      <div class="tool-faq">
+        <h2>Preguntas frecuentes — Cortar video</h2>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Pierdo calidad al cortar el video?<span class="faq-icon">+</span></button><div class="faq-a">No, si usas el modo "Sin recompresión". El video se corta a nivel de contenedor sin volver a codificar, por lo que la calidad es exactamente la misma que el original.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Cuál es el tamaño máximo de archivo?<span class="faq-icon">+</span></button><div class="faq-a">El límite depende de la RAM disponible en tu dispositivo. En equipos modernos puedes procesar archivos de varios gigabytes sin problema.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Mi video se sube a algún servidor?<span class="faq-icon">+</span></button><div class="faq-a">No. Todo el procesamiento ocurre localmente en tu navegador usando FFmpeg.wasm. Tu archivo nunca abandona tu dispositivo.</div></div>
+        </div>
+      </div>
+      <div class="related-tools">
+        <h2>Otras herramientas que te pueden interesar</h2>
+        <div class="related-grid">
+          <div class="related-card" onclick="goTool('compress')"><div class="rc-icon">📦</div><div class="rc-name">Comprimir video</div></div>
+          <div class="related-card" onclick="goTool('convert')"><div class="rc-icon">🔄</div><div class="rc-name">Convertir formato</div></div>
+          <div class="related-card" onclick="goTool('merge')"><div class="rc-icon">🔗</div><div class="rc-name">Unir videos</div></div>
+          <div class="related-card" onclick="goTool('speed')"><div class="rc-icon">⚡</div><div class="rc-name">Cambiar velocidad</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPRESS -->
+    <div class="tool-panel" id="panel-compress">
+      <div class="tool-seo-header">
+        <h1>Comprimir video online gratis sin perder calidad</h1>
+        <p class="tool-desc-seo">Reduce el tamaño de tu video con control total sobre la calidad. A diferencia de otros compresores que aplican ajustes automáticos sin informarte, aquí puedes elegir exactamente el nivel de compresión usando el parámetro CRF. Compatible con H.264 y H.265.</p>
+        <div class="tool-kw-tags">
+          <span class="tool-kw-tag">comprimir video gratis</span>
+          <span class="tool-kw-tag">reducir tamaño video</span>
+          <span class="tool-kw-tag">comprimir video sin perder calidad</span>
+          <span class="tool-kw-tag">comprimir video para WhatsApp</span>
+        </div>
+      </div>
+      <div class="dropzone" id="dz-compress" ondragover="dzDrag(event,'compress')" ondragleave="dzLeave('compress')" ondrop="dzDrop(event,'compress')">
+        <input type="file" accept="video/*" onchange="loadFile(this,'compress')">
+        <span class="dz-icon">📦</span>
+        <div class="dz-title">Arrastra tu video aquí</div>
+        <div class="dz-sub">o <span>haz clic para seleccionar</span></div>
+      </div>
+      <div class="file-info" id="fi-compress">
+        <span class="fi-icon">🎬</span>
+        <div><div class="fi-name" id="fi-compress-name"></div><div class="fi-meta" id="fi-compress-meta"></div></div>
+        <button class="fi-remove" onclick="removeFile('compress')">✕</button>
+      </div>
+      <div class="video-preview-wrap" id="vp-compress"><video id="vid-compress" controls preload="metadata"></video></div>
+      <div class="controls-box" id="ctrl-compress" style="display:none">
+        <div class="ctrl-title">// configurar compresión</div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Calidad (CRF)</span>
+          <input class="ctrl-input" type="range" id="crf-slider" min="18" max="51" value="28" oninput="updateCRF()">
+          <span class="ctrl-value" id="crf-val">28</span>
+          <span style="font-size:.78rem;color:var(--muted2)" id="crf-desc">Buena calidad</span>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Codec</span>
+          <select class="ctrl-select" id="compress-codec">
+            <option value="libx264">H.264 (máxima compatibilidad)</option>
+            <option value="libx265">H.265 / HEVC (mejor compresión)</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Velocidad</span>
+          <select class="ctrl-select" id="compress-preset">
+            <option value="ultrafast">Ultra rápido</option>
+            <option value="fast">Rápido</option>
+            <option value="medium" selected>Equilibrado</option>
+            <option value="slow">Lento (mejor compresión)</option>
+          </select>
+        </div>
+        <div class="compare-row">
+          <div class="compare-card"><div class="cc-label">Tamaño original</div><div class="cc-value" id="orig-size">—</div></div>
+          <div class="compare-card saved"><div class="cc-label">Estimado resultado</div><div class="cc-value" id="est-size">—</div></div>
+        </div>
+        <button class="action-btn" id="btn-compress" onclick="runCompress()">📦 Comprimir video</button>
+      </div>
+      <div class="progress-wrap" id="prog-compress"><div class="progress-bar-bg"><div class="progress-bar" id="pb-compress"></div></div><div class="progress-label" id="pl-compress">Procesando...</div></div>
+      <div class="log-box" id="log-compress"></div>
+      <div class="result-box" id="res-compress">
+        <div class="result-icon">✅</div><div class="result-title">VIDEO COMPRIMIDO</div>
+        <div class="result-meta" id="res-compress-meta"></div>
+        <video class="result-video" id="res-vid-compress" controls></video><br>
+        <a class="download-btn" id="dl-compress" download>⬇ Descargar video comprimido</a>
+        <button class="new-file-btn" onclick="resetTool('compress')">+ Nuevo video</button>
+      </div>
+      <div class="tool-faq">
+        <h2>Preguntas frecuentes — Comprimir video</h2>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Qué es el CRF y cómo afecta la calidad?<span class="faq-icon">+</span></button><div class="faq-a">CRF (Constant Rate Factor) controla la calidad visual. Valores bajos (18-23) dan mejor calidad y archivos más grandes. Valores altos (28-40) comprimen más pero reducen la calidad. El valor 23 es el equilibrio recomendado.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Qué diferencia hay entre H.264 y H.265?<span class="faq-icon">+</span></button><div class="faq-a">H.265 (HEVC) ofrece hasta un 50% mejor compresión que H.264 con la misma calidad visual, pero tarda más en procesar y no todos los dispositivos lo reproducen. H.264 es más compatible universalmente.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Cómo comprimo un video para WhatsApp?<span class="faq-icon">+</span></button><div class="faq-a">WhatsApp acepta videos de hasta 16MB. Usa H.264 con CRF entre 28-32 y preset "Rápido". Eso suele reducir el archivo entre un 60-80% sin diferencia visual notable.</div></div>
+        </div>
+      </div>
+      <div class="related-tools">
+        <h2>Otras herramientas</h2>
+        <div class="related-grid">
+          <div class="related-card" onclick="goTool('cut')"><div class="rc-icon">✂️</div><div class="rc-name">Cortar video</div></div>
+          <div class="related-card" onclick="goTool('resolution')"><div class="rc-icon">🖥️</div><div class="rc-name">Cambiar resolución</div></div>
+          <div class="related-card" onclick="goTool('convert')"><div class="rc-icon">🔄</div><div class="rc-name">Convertir formato</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONVERT -->
+    <div class="tool-panel" id="panel-convert">
+      <div class="tool-seo-header">
+        <h1>Convertir video online gratis — MP4, MKV, WebM, MP3</h1>
+        <p class="tool-desc-seo">Convierte cualquier video a otro formato o extrae el audio. MP4 a MP3, MKV a MP4, video a GIF animado y más de 15 combinaciones. Sin límite de calidad, sin registro, completamente gratis.</p>
+        <div class="tool-kw-tags">
+          <span class="tool-kw-tag">convertir video online gratis</span>
+          <span class="tool-kw-tag">MP4 a MP3 gratis</span>
+          <span class="tool-kw-tag">convertir MKV a MP4</span>
+          <span class="tool-kw-tag">video a GIF online</span>
+        </div>
+      </div>
+      <div class="dropzone" id="dz-convert" ondragover="dzDrag(event,'convert')" ondragleave="dzLeave('convert')" ondrop="dzDrop(event,'convert')">
+        <input type="file" accept="video/*,audio/*" onchange="loadFile(this,'convert')">
+        <span class="dz-icon">🔄</span>
+        <div class="dz-title">Arrastra tu archivo aquí</div>
+        <div class="dz-sub">o <span>haz clic para seleccionar</span> · video o audio</div>
+      </div>
+      <div class="file-info" id="fi-convert">
+        <span class="fi-icon">🎬</span>
+        <div><div class="fi-name" id="fi-convert-name"></div><div class="fi-meta" id="fi-convert-meta"></div></div>
+        <button class="fi-remove" onclick="removeFile('convert')">✕</button>
+      </div>
+      <div class="controls-box" id="ctrl-convert" style="display:none">
+        <div class="ctrl-title">// configurar conversión</div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Formato destino</span>
+          <select class="ctrl-select" id="conv-format" onchange="updateConvFormat()">
+            <optgroup label="— Video —">
+              <option value="mp4">MP4 (H.264) — máxima compatibilidad</option>
+              <option value="mkv">MKV — contenedor universal</option>
+              <option value="webm">WebM (VP9) — para web</option>
+              <option value="avi">AVI — formato clásico</option>
+              <option value="mov">MOV — Apple / Final Cut</option>
+              <option value="gif">GIF animado</option>
+            </optgroup>
+            <optgroup label="— Solo audio —">
+              <option value="mp3">MP3 — universal</option>
+              <option value="aac">AAC — alta calidad</option>
+              <option value="wav">WAV — sin pérdida</option>
+              <option value="flac">FLAC — sin pérdida comprimido</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="ctrl-row" id="conv-quality-row">
+          <span class="ctrl-label">Calidad video</span>
+          <select class="ctrl-select" id="conv-quality">
+            <option value="copy">Sin recomprimir (igual calidad, más rápido)</option>
+            <option value="high">Alta calidad (CRF 20)</option>
+            <option value="med" selected>Normal (CRF 28)</option>
+            <option value="low">Reducida (CRF 36)</option>
+          </select>
+        </div>
+        <div class="ctrl-row" id="conv-gif-row" style="display:none">
+          <span class="ctrl-label">FPS del GIF</span>
+          <input class="ctrl-input" type="number" id="conv-gif-fps" value="15" min="1" max="30" style="width:78px">
+          <span class="ctrl-label" style="min-width:80px">Ancho (px)</span>
+          <input class="ctrl-input" type="number" id="conv-gif-w" value="480" min="100" max="1280" style="width:88px">
+        </div>
+        <div class="ctrl-row" id="conv-audio-row" style="display:none">
+          <span class="ctrl-label">Bitrate audio</span>
+          <select class="ctrl-select" id="conv-audio-br">
+            <option value="128k">128 kbps</option>
+            <option value="192k" selected>192 kbps</option>
+            <option value="256k">256 kbps</option>
+            <option value="320k">320 kbps (máxima)</option>
+          </select>
+        </div>
+        <button class="action-btn" id="btn-convert" onclick="runConvert()">🔄 Convertir ahora</button>
+      </div>
+      <div class="progress-wrap" id="prog-convert"><div class="progress-bar-bg"><div class="progress-bar" id="pb-convert"></div></div><div class="progress-label" id="pl-convert">Procesando...</div></div>
+      <div class="log-box" id="log-convert"></div>
+      <div class="result-box" id="res-convert">
+        <div class="result-icon">✅</div><div class="result-title">ARCHIVO CONVERTIDO</div>
+        <div class="result-meta" id="res-convert-meta"></div>
+        <video class="result-video" id="res-vid-convert" controls></video><br>
+        <a class="download-btn" id="dl-convert" download>⬇ Descargar archivo</a>
+        <button class="new-file-btn" onclick="resetTool('convert')">+ Nuevo archivo</button>
+      </div>
+      <div class="tool-faq">
+        <h2>Preguntas frecuentes — Convertir video</h2>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Cómo extraigo el audio de un video en MP3?<span class="faq-icon">+</span></button><div class="faq-a">Selecciona tu video, elige "MP3" en el selector de formato destino, ajusta el bitrate y haz clic en Convertir. El proceso extrae solo el audio sin el video.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Qué formato es mejor para subir a YouTube?<span class="faq-icon">+</span></button><div class="faq-a">YouTube recomienda MP4 con codec H.264 y audio AAC. Usa la opción "Sin recomprimir" si tu video ya está en MP4 para no perder calidad en el proceso.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Por qué convertir a WebM en vez de MP4?<span class="faq-icon">+</span></button><div class="faq-a">WebM con VP9 ofrece mejor compresión para videos web y es el formato nativo de YouTube internamente. Es ideal si vas a embeber el video en una página web.</div></div>
+        </div>
+      </div>
+      <div class="related-tools">
+        <h2>Otras herramientas</h2>
+        <div class="related-grid">
+          <div class="related-card" onclick="goTool('mute')"><div class="rc-icon">🔇</div><div class="rc-name">Quitar audio</div></div>
+          <div class="related-card" onclick="goTool('compress')"><div class="rc-icon">📦</div><div class="rc-name">Comprimir video</div></div>
+          <div class="related-card" onclick="goTool('cut')"><div class="rc-icon">✂️</div><div class="rc-name">Cortar video</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MUTE -->
+    <div class="tool-panel" id="panel-mute">
+      <div class="tool-seo-header">
+        <h1>Quitar o extraer audio de video online gratis</h1>
+        <p class="tool-desc-seo">Silencia un video completamente sin recomprimir la imagen, o extrae el audio por separado en MP3, AAC o WAV. La operación de silenciar es instantánea porque no toca el stream de video.</p>
+        <div class="tool-kw-tags">
+          <span class="tool-kw-tag">quitar audio de video gratis</span>
+          <span class="tool-kw-tag">silenciar video online</span>
+          <span class="tool-kw-tag">extraer audio de video</span>
+          <span class="tool-kw-tag">video a MP3 gratis</span>
+        </div>
+      </div>
+      <div class="dropzone" id="dz-mute" ondragover="dzDrag(event,'mute')" ondragleave="dzLeave('mute')" ondrop="dzDrop(event,'mute')">
+        <input type="file" accept="video/*" onchange="loadFile(this,'mute')">
+        <span class="dz-icon">🔇</span>
+        <div class="dz-title">Arrastra tu video aquí</div>
+        <div class="dz-sub">o <span>haz clic para seleccionar</span></div>
+      </div>
+      <div class="file-info" id="fi-mute">
+        <span class="fi-icon">🎬</span>
+        <div><div class="fi-name" id="fi-mute-name"></div><div class="fi-meta" id="fi-mute-meta"></div></div>
+        <button class="fi-remove" onclick="removeFile('mute')">✕</button>
+      </div>
+      <div class="video-preview-wrap" id="vp-mute"><video id="vid-mute" controls preload="metadata"></video></div>
+      <div class="controls-box" id="ctrl-mute" style="display:none">
+        <div class="ctrl-title">// operación de audio</div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Operación</span>
+          <select class="ctrl-select" id="mute-op" onchange="updateMuteOp()">
+            <option value="remove">Silenciar video (eliminar audio del video)</option>
+            <option value="extract">Extraer audio como MP3</option>
+            <option value="extract-aac">Extraer audio como AAC (sin recomprimir)</option>
+            <option value="extract-wav">Extraer audio como WAV (sin pérdida)</option>
+          </select>
+        </div>
+        <div class="ctrl-row" id="mute-br-row">
+          <span class="ctrl-label">Calidad MP3</span>
+          <select class="ctrl-select" id="mute-br">
+            <option value="128k">128 kbps</option>
+            <option value="192k" selected>192 kbps</option>
+            <option value="256k">256 kbps</option>
+            <option value="320k">320 kbps (máxima)</option>
+          </select>
+        </div>
+        <button class="action-btn" id="btn-mute" onclick="runMute()">🔇 Procesar audio</button>
+      </div>
+      <div class="progress-wrap" id="prog-mute"><div class="progress-bar-bg"><div class="progress-bar" id="pb-mute"></div></div><div class="progress-label" id="pl-mute">Procesando...</div></div>
+      <div class="log-box" id="log-mute"></div>
+      <div class="result-box" id="res-mute">
+        <div class="result-icon">✅</div><div class="result-title" id="res-mute-title">LISTO</div>
+        <div class="result-meta" id="res-mute-meta"></div>
+        <video class="result-video" id="res-vid-mute" controls></video><br>
+        <a class="download-btn" id="dl-mute" download>⬇ Descargar</a>
+        <button class="new-file-btn" onclick="resetTool('mute')">+ Nuevo video</button>
+      </div>
+      <div class="tool-faq">
+        <h2>Preguntas frecuentes</h2>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Se pierde calidad de video al silenciarlo?<span class="faq-icon">+</span></button><div class="faq-a">No. Al silenciar, usamos el flag -an que simplemente omite el stream de audio sin tocar el video. El resultado es idéntico al original en calidad visual.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Cuál es la diferencia entre extraer AAC y MP3?<span class="faq-icon">+</span></button><div class="faq-a">AAC sin recomprimir es la opción de mayor calidad si el video ya tiene audio AAC — simplemente lo copia. MP3 implica recodificación. Si quieres la mejor calidad posible, elige AAC o WAV.</div></div>
+        </div>
+      </div>
+      <div class="related-tools">
+        <h2>Otras herramientas</h2>
+        <div class="related-grid">
+          <div class="related-card" onclick="goTool('convert')"><div class="rc-icon">🔄</div><div class="rc-name">Convertir formato</div></div>
+          <div class="related-card" onclick="goTool('cut')"><div class="rc-icon">✂️</div><div class="rc-name">Cortar video</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MERGE -->
+    <div class="tool-panel" id="panel-merge">
+      <div class="tool-seo-header">
+        <h1>Unir videos online gratis sin marca de agua</h1>
+        <p class="tool-desc-seo">Combina varios clips de video en un solo archivo. Selecciona múltiples archivos, ordénalos como prefieras y únelos en segundos. Compatible con MP4 y MKV sin pérdida de calidad.</p>
+        <div class="tool-kw-tags">
+          <span class="tool-kw-tag">unir videos online gratis</span>
+          <span class="tool-kw-tag">juntar videos sin marca de agua</span>
+          <span class="tool-kw-tag">combinar videos MP4</span>
+          <span class="tool-kw-tag">concatenar videos online</span>
+        </div>
+      </div>
+      <div class="add-merge-btn"><input type="file" accept="video/*" multiple onchange="addMergeFiles(this)"><span>+ Agregar videos (puedes seleccionar varios a la vez)</span></div>
+      <div class="merge-list" id="merge-list"></div>
+      <div class="controls-box" id="ctrl-merge" style="display:none;margin-top:1.4rem">
+        <div class="ctrl-title">// configurar unión</div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Formato salida</span>
+          <select class="ctrl-select" id="merge-format">
+            <option value="mp4">MP4 (recomendado)</option>
+            <option value="mkv">MKV</option>
+          </select>
+        </div>
+        <button class="action-btn" id="btn-merge" onclick="runMerge()">🔗 Unir todos los videos</button>
+      </div>
+      <div class="progress-wrap" id="prog-merge"><div class="progress-bar-bg"><div class="progress-bar" id="pb-merge"></div></div><div class="progress-label" id="pl-merge">Procesando...</div></div>
+      <div class="log-box" id="log-merge"></div>
+      <div class="result-box" id="res-merge">
+        <div class="result-icon">✅</div><div class="result-title">VIDEOS UNIDOS</div>
+        <div class="result-meta" id="res-merge-meta"></div>
+        <video class="result-video" id="res-vid-merge" controls></video><br>
+        <a class="download-btn" id="dl-merge" download>⬇ Descargar video unido</a>
+        <button class="new-file-btn" onclick="resetMerge()">+ Nuevos videos</button>
+      </div>
+      <div class="tool-faq">
+        <h2>Preguntas frecuentes — Unir videos</h2>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Los videos deben tener la misma resolución?<span class="faq-icon">+</span></button><div class="faq-a">Para el modo de copia directa (sin recompresión), los videos deben tener el mismo codec y resolución. Si son distintos, el resultado puede tener errores de reproducción.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Cuántos videos puedo unir a la vez?<span class="faq-icon">+</span></button><div class="faq-a">No hay un límite fijo. Depende de la memoria de tu dispositivo. Para sesiones largas recomendamos unir en grupos de 5-10 videos.</div></div>
+        </div>
+      </div>
+      <div class="related-tools">
+        <h2>Otras herramientas</h2>
+        <div class="related-grid">
+          <div class="related-card" onclick="goTool('cut')"><div class="rc-icon">✂️</div><div class="rc-name">Cortar video</div></div>
+          <div class="related-card" onclick="goTool('compress')"><div class="rc-icon">📦</div><div class="rc-name">Comprimir video</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CROP -->
+    <div class="tool-panel" id="panel-crop">
+      <div class="tool-seo-header">
+        <h1>Recortar video online (crop) gratis — 9:16, 1:1, 16:9</h1>
+        <p class="tool-desc-seo">Cambia el encuadre de tu video para adaptarlo a cualquier plataforma. Formato vertical 9:16 para TikTok y Reels, cuadrado 1:1 para Instagram, 16:9 para YouTube, o define tus propias dimensiones en píxeles.</p>
+        <div class="tool-kw-tags">
+          <span class="tool-kw-tag">recortar video online</span>
+          <span class="tool-kw-tag">crop video gratis</span>
+          <span class="tool-kw-tag">video vertical 9:16</span>
+          <span class="tool-kw-tag">recortar video para Instagram</span>
+        </div>
+      </div>
+      <div class="dropzone" id="dz-crop" ondragover="dzDrag(event,'crop')" ondragleave="dzLeave('crop')" ondrop="dzDrop(event,'crop')">
+        <input type="file" accept="video/*" onchange="loadFile(this,'crop')">
+        <span class="dz-icon">📐</span>
+        <div class="dz-title">Arrastra tu video aquí</div>
+        <div class="dz-sub">o <span>haz clic para seleccionar</span></div>
+      </div>
+      <div class="file-info" id="fi-crop">
+        <span class="fi-icon">🎬</span>
+        <div><div class="fi-name" id="fi-crop-name"></div><div class="fi-meta" id="fi-crop-meta"></div></div>
+        <button class="fi-remove" onclick="removeFile('crop')">✕</button>
+      </div>
+      <div class="video-preview-wrap" id="vp-crop"><video id="vid-crop" controls preload="metadata"></video></div>
+      <div class="controls-box" id="ctrl-crop" style="display:none">
+        <div class="ctrl-title">// configurar recorte</div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Preset</span>
+          <select class="ctrl-select" id="crop-preset" onchange="applyCropPreset()">
+            <option value="custom">Personalizado</option>
+            <option value="16:9">16:9 — YouTube / horizontal</option>
+            <option value="9:16">9:16 — TikTok / Reels / vertical</option>
+            <option value="1:1">1:1 — Instagram cuadrado</option>
+            <option value="4:3">4:3 — Clásico</option>
+            <option value="21:9">21:9 — Cinemático</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Ancho (px)</span>
+          <input class="ctrl-input" id="crop-w" type="number" value="1280" min="10" style="width:95px">
+          <span class="ctrl-label" style="min-width:75px">Alto (px)</span>
+          <input class="ctrl-input" id="crop-h" type="number" value="720" min="10" style="width:95px">
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Posición X</span>
+          <input class="ctrl-input" id="crop-x" type="number" value="0" min="0" style="width:95px">
+          <span class="ctrl-label" style="min-width:75px">Posición Y</span>
+          <input class="ctrl-input" id="crop-y" type="number" value="0" min="0" style="width:95px">
+        </div>
+        <div class="tip-box">💡 <strong>Tip:</strong> Usa los presets para centrar automáticamente el recorte. X=0, Y=0 recorta desde la esquina superior izquierda.</div>
+        <button class="action-btn" id="btn-crop" onclick="runCrop()">📐 Recortar video</button>
+      </div>
+      <div class="progress-wrap" id="prog-crop"><div class="progress-bar-bg"><div class="progress-bar" id="pb-crop"></div></div><div class="progress-label" id="pl-crop">Procesando...</div></div>
+      <div class="log-box" id="log-crop"></div>
+      <div class="result-box" id="res-crop">
+        <div class="result-icon">✅</div><div class="result-title">VIDEO RECORTADO</div>
+        <div class="result-meta" id="res-crop-meta"></div>
+        <video class="result-video" id="res-vid-crop" controls></video><br>
+        <a class="download-btn" id="dl-crop" download>⬇ Descargar video</a>
+        <button class="new-file-btn" onclick="resetTool('crop')">+ Nuevo video</button>
+      </div>
+      <div class="tool-faq">
+        <h2>Preguntas frecuentes — Recortar video</h2>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Cómo adapto un video horizontal a TikTok?<span class="faq-icon">+</span></button><div class="faq-a">Selecciona el preset "9:16 — TikTok / Reels". La herramienta calculará automáticamente las dimensiones centradas para tu video. Luego ajusta X e Y si quieres enfocar una parte específica.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Puedo recortar videos en 4K?<span class="faq-icon">+</span></button><div class="faq-a">Sí. No hay límite de resolución. El procesamiento ocurre en tu dispositivo, por lo que videos en 4K solo requieren más tiempo y RAM disponible.</div></div>
+        </div>
+      </div>
+      <div class="related-tools">
+        <h2>Otras herramientas</h2>
+        <div class="related-grid">
+          <div class="related-card" onclick="goTool('resolution')"><div class="rc-icon">🖥️</div><div class="rc-name">Cambiar resolución</div></div>
+          <div class="related-card" onclick="goTool('compress')"><div class="rc-icon">📦</div><div class="rc-name">Comprimir video</div></div>
+          <div class="related-card" onclick="goTool('speed')"><div class="rc-icon">⚡</div><div class="rc-name">Velocidad</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESOLUTION -->
+    <div class="tool-panel" id="panel-resolution">
+      <div class="tool-seo-header">
+        <h1>Cambiar resolución de video gratis — 4K, 1080p, 720p</h1>
+        <p class="tool-desc-seo">Escala tu video a cualquier resolución sin el límite artificial de 720p que imponen otros sitios. Sube a 4K, baja a 1080p o elige dimensiones personalizadas. Control total sobre el algoritmo de escalado y la calidad final.</p>
+        <div class="tool-kw-tags">
+          <span class="tool-kw-tag">cambiar resolución video online</span>
+          <span class="tool-kw-tag">escalar video a 1080p gratis</span>
+          <span class="tool-kw-tag">bajar resolución video</span>
+          <span class="tool-kw-tag">convertir video 4K gratis</span>
+        </div>
+      </div>
+      <div class="dropzone" id="dz-resolution" ondragover="dzDrag(event,'resolution')" ondragleave="dzLeave('resolution')" ondrop="dzDrop(event,'resolution')">
+        <input type="file" accept="video/*" onchange="loadFile(this,'resolution')">
+        <span class="dz-icon">🖥️</span>
+        <div class="dz-title">Arrastra tu video aquí</div>
+        <div class="dz-sub">o <span>haz clic para seleccionar</span></div>
+      </div>
+      <div class="file-info" id="fi-resolution">
+        <span class="fi-icon">🎬</span>
+        <div><div class="fi-name" id="fi-resolution-name"></div><div class="fi-meta" id="fi-resolution-meta"></div></div>
+        <button class="fi-remove" onclick="removeFile('resolution')">✕</button>
+      </div>
+      <div class="video-preview-wrap" id="vp-resolution"><video id="vid-resolution" controls preload="metadata"></video></div>
+      <div class="controls-box" id="ctrl-resolution" style="display:none">
+        <div class="ctrl-title">// configurar resolución</div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Resolución</span>
+          <select class="ctrl-select" id="res-preset" onchange="applyResPreset()">
+            <option value="custom">Personalizado</option>
+            <option value="3840:2160">4K UHD — 3840×2160</option>
+            <option value="2560:1440">2K QHD — 2560×1440</option>
+            <option value="1920:1080">Full HD — 1920×1080</option>
+            <option value="1280:720">HD — 1280×720</option>
+            <option value="854:480">SD — 854×480</option>
+            <option value="640:360">360p — 640×360</option>
+          </select>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Ancho (px)</span>
+          <input class="ctrl-input" id="res-w" type="number" value="1920" min="10" style="width:95px">
+          <span class="ctrl-label" style="min-width:65px">Alto (px)</span>
+          <input class="ctrl-input" id="res-h" type="number" value="1080" min="10" style="width:95px">
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Calidad (CRF)</span>
+          <input class="ctrl-input" type="range" id="res-crf" min="18" max="40" value="23" oninput="document.getElementById('res-crf-val').textContent=this.value">
+          <span class="ctrl-value" id="res-crf-val">23</span>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Algoritmo</span>
+          <select class="ctrl-select" id="res-algo">
+            <option value="lanczos">Lanczos (mejor calidad)</option>
+            <option value="bicubic">Bicúbico (rápido)</option>
+            <option value="bilinear">Bilineal (más rápido)</option>
+          </select>
+        </div>
+        <div class="tip-box">🖥️ Resolución detectada: <strong id="res-current" style="color:var(--accent)">Carga un video para verla</strong></div>
+        <button class="action-btn" id="btn-resolution" onclick="runResolution()">🖥️ Cambiar resolución</button>
+      </div>
+      <div class="progress-wrap" id="prog-resolution"><div class="progress-bar-bg"><div class="progress-bar" id="pb-resolution"></div></div><div class="progress-label" id="pl-resolution">Procesando...</div></div>
+      <div class="log-box" id="log-resolution"></div>
+      <div class="result-box" id="res-resolution">
+        <div class="result-icon">✅</div><div class="result-title">RESOLUCIÓN CAMBIADA</div>
+        <div class="result-meta" id="res-resolution-meta"></div>
+        <video class="result-video" id="res-vid-resolution" controls></video><br>
+        <a class="download-btn" id="dl-resolution" download>⬇ Descargar video</a>
+        <button class="new-file-btn" onclick="resetTool('resolution')">+ Nuevo video</button>
+      </div>
+      <div class="tool-faq">
+        <h2>Preguntas frecuentes — Cambiar resolución</h2>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Por qué otros sitios solo permiten 720p gratis?<span class="faq-icon">+</span></button><div class="faq-a">Es un modelo de negocio: limitar la resolución gratuita te obliga a pagar por el plan premium. En VideoTools no hay esa restricción porque procesamos en tu navegador, no en nuestros servidores.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Puedo subir la resolución de un video de baja calidad?<span class="faq-icon">+</span></button><div class="faq-a">Técnicamente sí, pero el resultado no será más nítido que el original. El escalado puede hacer el archivo más grande pero no añade información que no existía. Para upscaling con IA se necesitan herramientas especializadas.</div></div>
+        </div>
+      </div>
+      <div class="related-tools">
+        <h2>Otras herramientas</h2>
+        <div class="related-grid">
+          <div class="related-card" onclick="goTool('compress')"><div class="rc-icon">📦</div><div class="rc-name">Comprimir video</div></div>
+          <div class="related-card" onclick="goTool('crop')"><div class="rc-icon">📐</div><div class="rc-name">Recortar (crop)</div></div>
+          <div class="related-card" onclick="goTool('convert')"><div class="rc-icon">🔄</div><div class="rc-name">Convertir formato</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPEED -->
+    <div class="tool-panel" id="panel-speed">
+      <div class="tool-seo-header">
+        <h1>Cambiar velocidad de video online gratis — slow motion y timelapse</h1>
+        <p class="tool-desc-seo">Acelera o ralentiza tu video con precisión. Crea efectos slow motion a 0.25×, timelapses a 4×, o cualquier velocidad intermedia. El audio se ajusta automáticamente manteniendo el tono correcto.</p>
+        <div class="tool-kw-tags">
+          <span class="tool-kw-tag">cambiar velocidad video gratis</span>
+          <span class="tool-kw-tag">slow motion online gratis</span>
+          <span class="tool-kw-tag">acelerar video online</span>
+          <span class="tool-kw-tag">timelapse video gratis</span>
+        </div>
+      </div>
+      <div class="dropzone" id="dz-speed" ondragover="dzDrag(event,'speed')" ondragleave="dzLeave('speed')" ondrop="dzDrop(event,'speed')">
+        <input type="file" accept="video/*" onchange="loadFile(this,'speed')">
+        <span class="dz-icon">⚡</span>
+        <div class="dz-title">Arrastra tu video aquí</div>
+        <div class="dz-sub">o <span>haz clic para seleccionar</span></div>
+      </div>
+      <div class="file-info" id="fi-speed">
+        <span class="fi-icon">🎬</span>
+        <div><div class="fi-name" id="fi-speed-name"></div><div class="fi-meta" id="fi-speed-meta"></div></div>
+        <button class="fi-remove" onclick="removeFile('speed')">✕</button>
+      </div>
+      <div class="video-preview-wrap" id="vp-speed"><video id="vid-speed" controls preload="metadata"></video></div>
+      <div class="controls-box" id="ctrl-speed" style="display:none">
+        <div class="ctrl-title">// configurar velocidad</div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Velocidad</span>
+          <input class="ctrl-input" type="range" id="speed-slider" min="0.25" max="4" step="0.05" value="1" oninput="updateSpeedLabel()">
+          <span class="ctrl-value" id="speed-val" style="min-width:55px;font-size:1rem">1×</span>
+          <span style="font-size:.78rem;color:var(--muted2)" id="speed-desc">Velocidad original</span>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Presets</span>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+            <button onclick="setSpeed(0.25)" style="background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:.32rem .65rem;border-radius:6px;cursor:pointer;font-size:.78rem">0.25×</button>
+            <button onclick="setSpeed(0.5)"  style="background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:.32rem .65rem;border-radius:6px;cursor:pointer;font-size:.78rem">0.5×</button>
+            <button onclick="setSpeed(0.75)" style="background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:.32rem .65rem;border-radius:6px;cursor:pointer;font-size:.78rem">0.75×</button>
+            <button onclick="setSpeed(1.5)"  style="background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:.32rem .65rem;border-radius:6px;cursor:pointer;font-size:.78rem">1.5×</button>
+            <button onclick="setSpeed(2)"    style="background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:.32rem .65rem;border-radius:6px;cursor:pointer;font-size:.78rem">2×</button>
+            <button onclick="setSpeed(4)"    style="background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:.32rem .65rem;border-radius:6px;cursor:pointer;font-size:.78rem">4× timelapse</button>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Audio</span>
+          <select class="ctrl-select" id="speed-audio">
+            <option value="keep">Ajustar velocidad y pitch del audio</option>
+            <option value="mute">Silenciar audio</option>
+          </select>
+        </div>
+        <div class="tip-box">⏱️ Duración original: <strong id="speed-orig-dur" style="color:var(--text)">—</strong> &nbsp;→&nbsp; Estimada: <strong id="speed-new-dur" style="color:var(--accent)">—</strong></div>
+        <button class="action-btn" id="btn-speed" onclick="runSpeed()">⚡ Aplicar velocidad</button>
+      </div>
+      <div class="progress-wrap" id="prog-speed"><div class="progress-bar-bg"><div class="progress-bar" id="pb-speed"></div></div><div class="progress-label" id="pl-speed">Procesando...</div></div>
+      <div class="log-box" id="log-speed"></div>
+      <div class="result-box" id="res-speed">
+        <div class="result-icon">✅</div><div class="result-title">VELOCIDAD APLICADA</div>
+        <div class="result-meta" id="res-speed-meta"></div>
+        <video class="result-video" id="res-vid-speed" controls></video><br>
+        <a class="download-btn" id="dl-speed" download>⬇ Descargar video</a>
+        <button class="new-file-btn" onclick="resetTool('speed')">+ Nuevo video</button>
+      </div>
+      <div class="tool-faq">
+        <h2>Preguntas frecuentes — Velocidad de video</h2>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Qué pasa con el audio al cambiar la velocidad?<span class="faq-icon">+</span></button><div class="faq-a">Usamos el filtro atempo de FFmpeg que ajusta la velocidad del audio preservando el tono (pitch). Si aceleras a 2× el audio suena más rápido pero con el mismo tono natural, no como una voz de pato.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Cuál es la velocidad máxima y mínima?<span class="faq-icon">+</span></button><div class="faq-a">Puedes ir desde 0.25× (cámara lenta extrema) hasta 4× (timelapse). Para valores más extremos necesitarías encadenar múltiples filtros manualmente.</div></div>
+        </div>
+      </div>
+      <div class="related-tools">
+        <h2>Otras herramientas</h2>
+        <div class="related-grid">
+          <div class="related-card" onclick="goTool('cut')"><div class="rc-icon">✂️</div><div class="rc-name">Cortar video</div></div>
+          <div class="related-card" onclick="goTool('crop')"><div class="rc-icon">📐</div><div class="rc-name">Recortar (crop)</div></div>
+          <div class="related-card" onclick="goTool('compress')"><div class="rc-icon">📦</div><div class="rc-name">Comprimir video</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /workspace -->
+</div><!-- /page-tool -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Video<span>Tools</span></div>
+  <div class="footer-links">
+    <a onclick="goHome()" style="cursor:pointer">Inicio</a>
+    <a onclick="goTool('cut')" style="cursor:pointer">Cortar</a>
+    <a onclick="goTool('compress')" style="cursor:pointer">Comprimir</a>
+    <a onclick="goTool('convert')" style="cursor:pointer">Convertir</a>
+    <a onclick="goTool('merge')" style="cursor:pointer">Unir</a>
+  </div>
+  <span>© 2025 VideoTools · Procesamiento 100% local</span>
+</footer>
+
+<!-- ════════════ JAVASCRIPT ════════════ -->
+<script type="module">
+import { FFmpeg } from 'https://unpkg.com/@ffmpeg/ffmpeg@0.12.6/dist/esm/index.js';
+import { fetchFile, toBlobURL } from 'https://unpkg.com/@ffmpeg/util@0.12.1/dist/esm/index.js';
+
+let ffmpeg = null, ffmpegReady = false;
+let files = {}, mergeFiles = [], currentLog = null, currentDuration = {};
+
+// ── Load FFmpeg ──
+async function initFFmpeg() {
+  const lb = document.getElementById('load-bar'), ls = document.getElementById('load-status');
+  try {
+    lb.style.width='20%'; ls.textContent='Descargando FFmpeg.wasm...';
+    ffmpeg = new FFmpeg();
+    ffmpeg.on('log',({message})=>{parseProgress(message);appendLog(message);});
+    lb.style.width='45%'; ls.textContent='Cargando núcleo WebAssembly...';
+    const base='https://unpkg.com/@ffmpeg/core@0.12.4/dist/umd';
+    await ffmpeg.load({
+      coreURL: await toBlobURL(`${base}/ffmpeg-core.js`,'text/javascript'),
+      wasmURL: await toBlobURL(`${base}/ffmpeg-core.wasm`,'application/wasm'),
+    });
+    lb.style.width='100%'; ls.textContent='¡Listo para editar!';
+    ffmpegReady=true;
+    setTimeout(()=>{const el=document.getElementById('ffmpeg-loading');el.style.opacity='0';setTimeout(()=>el.style.display='none',500);},500);
+  } catch(e){
+    lb.style.width='100%';lb.style.background='var(--accent2)';
+    ls.textContent='Error al cargar. Verifica tu conexión y recarga la página.';
+    setTimeout(()=>{document.getElementById('ffmpeg-loading').style.display='none';},3000);
+  }
+}
+initFFmpeg();
+
+// ── Helpers ──
+function fmtBytes(b){if(b<1024)return b+' B';if(b<1048576)return(b/1024).toFixed(1)+' KB';return(b/1048576).toFixed(2)+' MB';}
+function fmtDur(s){if(!s||isNaN(s))return'—';const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),ss=(s%60).toFixed(1);return h?`${h}h ${m}m ${ss}s`:`${m}m ${ss}s`;}
+function t2s(h,m,s){return +h*3600+ +m*60+ +s;}
+
+function parseProgress(msg){
+  if(!currentLog)return;
+  const r=msg.match(/time=(\d+):(\d+):([\d.]+)/);
+  if(r){const secs=+r[1]*3600+ +r[2]*60+ +r[3],dur=currentDuration[currentLog]||60,pct=Math.min(95,Math.round(secs/dur*100));setProgress(currentLog,pct,`Procesando... ${pct}%`);}
+}
+function appendLog(msg){
+  if(!currentLog)return;
+  const box=document.getElementById(`log-${currentLog}`);if(!box)return;
+  const d=document.createElement('div');
+  d.className='log-line'+(msg.includes('rror')?' err':msg.includes('Output')||msg.includes('video:')||msg.includes('audio:')?' ok':'');
+  d.textContent=msg;box.appendChild(d);box.scrollTop=box.scrollHeight;
+}
+function setProgress(t,pct,label){const pb=document.getElementById(`pb-${t}`),pl=document.getElementById(`pl-${t}`);if(pb)pb.style.width=pct+'%';if(pl)pl.textContent=label;}
+function showProgress(t){document.getElementById(`prog-${t}`).classList.add('show');document.getElementById(`log-${t}`).classList.add('show');currentLog=t;}
+function checkReady(t){
+  if(!ffmpegReady){const lb=document.getElementById(`log-${t}`);lb.classList.add('show');lb.innerHTML='<div class="log-line err">⚠️ FFmpeg aún cargando. Espera un momento.</div>';return false;}
+  if(!files[t]){alert('Selecciona un archivo primero.');return false;}
+  return true;
+}
+
+// ── Navigation ──
+const toolMeta = {
+  cut:{title:'Cortar video online gratis sin marca de agua — VideoTools',desc:'Recorta cualquier fragmento de tu video gratis. Sin recompresión, sin marca de agua, calidad original.',url:'cortar-video',breadcrumb:'Cortar video'},
+  compress:{title:'Comprimir video online gratis sin perder calidad — VideoTools',desc:'Reduce el tamaño de tu video con control total de calidad CRF. Gratis, sin marca de agua.',url:'comprimir-video',breadcrumb:'Comprimir video'},
+  convert:{title:'Convertir video gratis — MP4, MKV, WebM, MP3 — VideoTools',desc:'Convierte entre formatos de video y audio gratis. MP4, MKV, WebM, GIF, MP3, WAV y más.',url:'convertir-video',breadcrumb:'Convertir video'},
+  mute:{title:'Quitar o extraer audio de video gratis — VideoTools',desc:'Silencia un video o extrae su audio gratis. MP3, AAC, WAV. Sin marca de agua.',url:'quitar-audio-video',breadcrumb:'Quitar/extraer audio'},
+  merge:{title:'Unir videos online gratis sin marca de agua — VideoTools',desc:'Combina múltiples videos en uno. Gratis, sin registro, sin marca de agua.',url:'unir-videos',breadcrumb:'Unir videos'},
+  crop:{title:'Recortar video online gratis (crop) — 9:16, 1:1, 16:9 — VideoTools',desc:'Recorta tu video para TikTok, Instagram o YouTube gratis. Presets 9:16, 1:1, 16:9.',url:'recortar-video',breadcrumb:'Recortar video (crop)'},
+  resolution:{title:'Cambiar resolución de video gratis — 4K, 1080p, 720p — VideoTools',desc:'Escala tu video a cualquier resolución sin límites. 4K, 1080p, 720p. Gratis.',url:'cambiar-resolucion-video',breadcrumb:'Cambiar resolución'},
+  speed:{title:'Cambiar velocidad de video gratis — Slow motion y timelapse — VideoTools',desc:'Crea slow motion o timelapse gratis. 0.25× a 4×. Audio ajustado automáticamente.',url:'velocidad-video',breadcrumb:'Velocidad de video'},
+};
+
+window.goHome = function(){
+  document.getElementById('page-home').style.display='block';
+  document.getElementById('page-tool').style.display='none';
+  document.querySelectorAll('.nav-tool-btn').forEach(b=>b.classList.remove('active'));
+  document.title='VideoTools — Herramientas de edición de video gratis sin marca de agua';
+  history.pushState({},'','/');
+};
+
+window.goTool = function(name){
+  document.getElementById('page-home').style.display='none';
+  document.getElementById('page-tool').style.display='block';
+  document.querySelectorAll('.tool-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(`panel-${name}`).classList.add('active');
+  document.querySelectorAll('.nav-tool-btn').forEach(b=>b.classList.remove('active'));
+  const meta=toolMeta[name];
+  if(meta){
+    document.title=meta.title;
+    document.getElementById('page-desc').setAttribute('content',meta.desc);
+    document.getElementById('page-canonical').setAttribute('href',`https://videotools.app/${meta.url}`);
+    document.getElementById('og-title').setAttribute('content',meta.title);
+    document.getElementById('og-desc').setAttribute('content',meta.desc);
+    document.getElementById('og-url').setAttribute('content',`https://videotools.app/${meta.url}`);
+    document.getElementById('breadcrumb-tool').textContent=meta.breadcrumb;
+    history.pushState({},meta.title,`/${meta.url}`);
+  }
+  document.querySelectorAll('.nav-tool-btn').forEach(b=>{
+    const labels={cut:'Cortar',compress:'Comprim',convert:'Conver',mute:'Audio',merge:'Unir',crop:'Crop',resolution:'Resol',speed:'Veloc'};
+    if(b.textContent.includes(labels[name]))b.classList.add('active');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+
+// ── Drop zone ──
+window.dzDrag=(e,t)=>{e.preventDefault();document.getElementById(`dz-${t}`).classList.add('drag');};
+window.dzLeave=t=>document.getElementById(`dz-${t}`).classList.remove('drag');
+window.dzDrop=(e,t)=>{e.preventDefault();dzLeave(t);const f=e.dataTransfer.files[0];if(f)processFile(f,t);};
+window.loadFile=(input,t)=>{if(input.files[0])processFile(input.files[0],t);};
+
+function processFile(file,tool){
+  files[tool]=file;
+  document.getElementById(`fi-${tool}-name`).textContent=file.name;
+  document.getElementById(`fi-${tool}-meta`).textContent=`${fmtBytes(file.size)} · ${file.type||'video'}`;
+  document.getElementById(`fi-${tool}`).classList.add('show');
+  document.getElementById(`dz-${tool}`).style.display='none';
+  document.getElementById(`ctrl-${tool}`).style.display='block';
+  const vpw=document.getElementById(`vp-${tool}`),vid=document.getElementById(`vid-${tool}`);
+  if(vpw&&vid&&file.type.startsWith('video/')){
+    vid.src=URL.createObjectURL(file);vpw.classList.add('show');
+    vid.addEventListener('loadedmetadata',()=>{
+      currentDuration[tool]=vid.duration;
+      if(tool==='cut'){const d=vid.duration;document.getElementById('cut-h2').value=Math.floor(d/3600);document.getElementById('cut-m2').value=Math.floor((d%3600)/60);document.getElementById('cut-s2').value=(d%60).toFixed(1);}
+      if(tool==='compress'){document.getElementById('orig-size').textContent=fmtBytes(file.size);updateEstSize();}
+      if(tool==='resolution'){document.getElementById('res-current').textContent=`${vid.videoWidth} × ${vid.videoHeight}`;}
+      if(tool==='speed'){document.getElementById('speed-orig-dur').textContent=fmtDur(vid.duration);updateSpeedLabel();}
+    },{once:true});
+  }
+}
+
+window.removeFile=tool=>{
+  files[tool]=null;
+  document.getElementById(`fi-${tool}`).classList.remove('show');
+  document.getElementById(`dz-${tool}`).style.display='';
+  document.getElementById(`ctrl-${tool}`).style.display='none';
+  const vpw=document.getElementById(`vp-${tool}`);if(vpw)vpw.classList.remove('show');
+};
+window.resetTool=tool=>{
+  removeFile(tool);
+  ['res-','prog-','log-'].forEach(p=>{const el=document.getElementById(p+tool);if(el)el.classList.remove('show');});
+  const lb=document.getElementById(`log-${tool}`);if(lb)lb.innerHTML='';
+  setProgress(tool,0,'Procesando...');
+};
+
+// ── FAQ ──
+window.toggleFaq=btn=>{const item=btn.closest('.faq-item'),open=item.classList.contains('open');item.closest('.faq-list').querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));if(!open)item.classList.add('open');};
+
+// ══════════ CUT ══════════
+window.runCut=async function(){
+  if(!checkReady('cut'))return;
+  const btn=document.getElementById('btn-cut');btn.disabled=true;btn.textContent='⏳ Procesando...';
+  showProgress('cut');setProgress('cut',5,'Cargando archivo...');
+  try{
+    const f=files['cut'],ext=f.name.split('.').pop().toLowerCase(),inN=`input.${ext}`,outN=`output_cut.${ext}`;
+    await ffmpeg.writeFile(inN,await fetchFile(f));
+    const ss=t2s(document.getElementById('cut-h1').value,document.getElementById('cut-m1').value,document.getElementById('cut-s1').value);
+    const to=t2s(document.getElementById('cut-h2').value,document.getElementById('cut-m2').value,document.getElementById('cut-s2').value);
+    currentDuration['cut']=to-ss;
+    const mode=document.getElementById('cut-mode').value;
+    let args=['-i',inN,'-ss',String(ss),'-to',String(to)];
+    args=args.concat(mode==='copy'?['-c','copy']:['-c:v','libx264','-c:a','aac','-crf','23']);
+    args.push(outN);setProgress('cut',20,'Cortando...');
+    await ffmpeg.exec(args);setProgress('cut',97,'Finalizando...');
+    const data=await ffmpeg.readFile(outN),blob=new Blob([data.buffer],{type:`video/${ext}`}),url=URL.createObjectURL(blob);
+    document.getElementById('dl-cut').href=url;document.getElementById('dl-cut').download=`videotools_cut.${ext}`;
+    const rv=document.getElementById('res-vid-cut');rv.src=url;rv.style.display='block';
+    document.getElementById('res-cut-meta').textContent=`Duración: ${fmtDur(to-ss)} · ${fmtBytes(blob.size)} · ${ext.toUpperCase()}`;
+    setProgress('cut',100,'✅ Completado');document.getElementById('res-cut').classList.add('show');
+    try{await ffmpeg.deleteFile(inN);await ffmpeg.deleteFile(outN);}catch(e){}
+  }catch(e){setProgress('cut',0,'❌ Error: '+e.message);appendLog('ERROR: '+e.message);}
+  btn.disabled=false;btn.textContent='✂️ Cortar video ahora';
+};
+
+// ══════════ COMPRESS ══════════
+window.updateCRF=function(){
+  const v=document.getElementById('crf-slider').value;document.getElementById('crf-val').textContent=v;
+  const m=[[18,'Casi sin pérdida'],[22,'Excelente'],[26,'Alta calidad'],[30,'Buena'],[34,'Media'],[38,'Reducida'],[51,'Máxima compresión']];
+  document.getElementById('crf-desc').textContent=m.reduce((a,b)=>Math.abs(b[0]-v)<Math.abs(a[0]-v)?b:a)[1];
+  updateEstSize();
+};
+window.updateEstSize=function(){
+  const f=files['compress'];if(!f)return;
+  const crf=+document.getElementById('crf-slider').value,factor=Math.pow(2,(crf-23)/6)*0.7;
+  document.getElementById('est-size').textContent=fmtBytes(Math.round(Math.max(f.size*factor,f.size*0.05)));
+};
+window.runCompress=async function(){
+  if(!checkReady('compress'))return;
+  const btn=document.getElementById('btn-compress');btn.disabled=true;btn.textContent='⏳ Procesando...';
+  showProgress('compress');setProgress('compress',5,'Cargando...');
+  try{
+    const f=files['compress'],ext=f.name.split('.').pop().toLowerCase(),inN=`input.${ext}`,outN='output_compressed.mp4';
+    const codec=document.getElementById('compress-codec').value,preset=document.getElementById('compress-preset').value,crf=document.getElementById('crf-slider').value;
+    await ffmpeg.writeFile(inN,await fetchFile(f));setProgress('compress',15,'Comprimiendo...');
+    await ffmpeg.exec(['-i',inN,'-c:v',codec,'-crf',crf,'-preset',preset,'-c:a','aac','-b:a','128k',outN]);
+    setProgress('compress',97,'Finalizando...');
+    const data=await ffmpeg.readFile(outN),blob=new Blob([data.buffer],{type:'video/mp4'}),url=URL.createObjectURL(blob);
+    document.getElementById('dl-compress').href=url;document.getElementById('dl-compress').download='videotools_compressed.mp4';
+    const rv=document.getElementById('res-vid-compress');rv.src=url;rv.style.display='block';
+    const saved=Math.round((f.size-blob.size)/f.size*100);
+    document.getElementById('res-compress-meta').textContent=`${fmtBytes(f.size)} → ${fmtBytes(blob.size)}${saved>0?' · Ahorro: '+saved+'%':''}`;
+    setProgress('compress',100,'✅ Completado');document.getElementById('res-compress').classList.add('show');
+    try{await ffmpeg.deleteFile(inN);await ffmpeg.deleteFile(outN);}catch(e){}
+  }catch(e){setProgress('compress',0,'❌ Error: '+e.message);appendLog('ERROR: '+e.message);}
+  btn.disabled=false;btn.textContent='📦 Comprimir video';
+};
+
+// ══════════ CONVERT ══════════
+window.updateConvFormat=function(){
+  const fmt=document.getElementById('conv-format').value,isAudio=['mp3','aac','wav','flac'].includes(fmt),isGif=fmt==='gif';
+  document.getElementById('conv-quality-row').style.display=(isAudio||isGif)?'none':'flex';
+  document.getElementById('conv-gif-row').style.display=isGif?'flex':'none';
+  document.getElementById('conv-audio-row').style.display=isAudio?'flex':'none';
+};
+window.runConvert=async function(){
+  if(!checkReady('convert'))return;
+  const btn=document.getElementById('btn-convert');btn.disabled=true;btn.textContent='⏳ Procesando...';
+  showProgress('convert');setProgress('convert',5,'Cargando...');
+  try{
+    const f=files['convert'],ext=f.name.split('.').pop().toLowerCase(),fmt=document.getElementById('conv-format').value;
+    const inN=`input.${ext}`,outN=`output_converted.${fmt}`;
+    await ffmpeg.writeFile(inN,await fetchFile(f));setProgress('convert',15,'Convirtiendo...');
+    let args=['-i',inN];
+    const audioFmts=['mp3','aac','wav','flac'];
+    if(fmt==='gif'){const fps=document.getElementById('conv-gif-fps').value,w=document.getElementById('conv-gif-w').value;args=args.concat(['-vf',`fps=${fps},scale=${w}:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse`,'-loop','0']);}
+    else if(audioFmts.includes(fmt)){const br=document.getElementById('conv-audio-br').value;args=args.concat(fmt==='wav'||fmt==='flac'?['-vn']:['-vn','-b:a',br]);}
+    else{const q=document.getElementById('conv-quality').value;if(q==='copy')args=args.concat(['-c','copy']);else{const cM={high:'20',med:'28',low:'36'};args=args.concat(['-c:v',fmt==='webm'?'libvpx-vp9':'libx264','-crf',cM[q],'-c:a','aac']);}}
+    args.push(outN);
+    await ffmpeg.exec(args);setProgress('convert',97,'Finalizando...');
+    const mimes={mp4:'video/mp4',mkv:'video/x-matroska',webm:'video/webm',avi:'video/x-msvideo',mov:'video/quicktime',gif:'image/gif',mp3:'audio/mpeg',aac:'audio/aac',wav:'audio/wav',flac:'audio/flac'};
+    const data=await ffmpeg.readFile(outN),blob=new Blob([data.buffer],{type:mimes[fmt]||'application/octet-stream'}),url=URL.createObjectURL(blob);
+    document.getElementById('dl-convert').href=url;document.getElementById('dl-convert').download=`videotools_converted.${fmt}`;
+    const isVid=['mp4','mkv','webm','avi','mov'].includes(fmt);
+    if(isVid){const rv=document.getElementById('res-vid-convert');rv.src=url;rv.style.display='block';}
+    document.getElementById('res-convert-meta').textContent=`${ext.toUpperCase()} → ${fmt.toUpperCase()} · ${fmtBytes(blob.size)}`;
+    setProgress('convert',100,'✅ Completado');document.getElementById('res-convert').classList.add('show');
+    try{await ffmpeg.deleteFile(inN);await ffmpeg.deleteFile(outN);}catch(e){}
+  }catch(e){setProgress('convert',0,'❌ Error: '+e.message);appendLog('ERROR: '+e.message);}
+  btn.disabled=false;btn.textContent='🔄 Convertir ahora';
+};
+
+// ══════════ MUTE ══════════
+window.updateMuteOp=function(){document.getElementById('mute-br-row').style.display=document.getElementById('mute-op').value==='extract'?'flex':'none';};
+window.runMute=async function(){
+  if(!checkReady('mute'))return;
+  const btn=document.getElementById('btn-mute');btn.disabled=true;btn.textContent='⏳ Procesando...';
+  showProgress('mute');setProgress('mute',5,'Cargando...');
+  try{
+    const f=files['mute'],ext=f.name.split('.').pop().toLowerCase(),op=document.getElementById('mute-op').value,inN=`input.${ext}`;
+    await ffmpeg.writeFile(inN,await fetchFile(f));
+    let outExt,args,outN;
+    if(op==='remove'){outExt=ext;outN=`out.${outExt}`;args=['-i',inN,'-c','copy','-an',outN];}
+    else if(op==='extract'){const br=document.getElementById('mute-br').value;outExt='mp3';outN=`out.${outExt}`;args=['-i',inN,'-vn','-b:a',br,outN];}
+    else if(op==='extract-aac'){outExt='aac';outN=`out.${outExt}`;args=['-i',inN,'-vn','-c:a','copy',outN];}
+    else{outExt='wav';outN=`out.${outExt}`;args=['-i',inN,'-vn',outN];}
+    setProgress('mute',20,'Procesando...');await ffmpeg.exec(args);setProgress('mute',97,'Finalizando...');
+    const isAOut=['mp3','aac','wav','flac'].includes(outExt);
+    const data=await ffmpeg.readFile(outN),blob=new Blob([data.buffer],{type:isAOut?`audio/${outExt}`:`video/${outExt}`}),url=URL.createObjectURL(blob);
+    document.getElementById('dl-mute').href=url;document.getElementById('dl-mute').download=`videotools_${op}.${outExt}`;
+    if(!isAOut){const rv=document.getElementById('res-vid-mute');rv.src=url;rv.style.display='block';}
+    const opL={remove:'Video sin audio',extract:'Audio extraído (MP3)','extract-aac':'Audio extraído (AAC)','extract-wav':'Audio extraído (WAV)'};
+    document.getElementById('res-mute-title').textContent=opL[op].toUpperCase();
+    document.getElementById('res-mute-meta').textContent=`${opL[op]} · ${fmtBytes(blob.size)}`;
+    setProgress('mute',100,'✅ Completado');document.getElementById('res-mute').classList.add('show');
+    try{await ffmpeg.deleteFile(inN);await ffmpeg.deleteFile(outN);}catch(e){}
+  }catch(e){setProgress('mute',0,'❌ Error: '+e.message);appendLog('ERROR: '+e.message);}
+  btn.disabled=false;btn.textContent='🔇 Procesar audio';
+};
+
+// ══════════ MERGE ══════════
+window.addMergeFiles=function(input){Array.from(input.files).forEach(f=>mergeFiles.push(f));renderMergeList();};
+window.removeMergeFile=function(i){mergeFiles.splice(i,1);renderMergeList();};
+function renderMergeList(){
+  const list=document.getElementById('merge-list');list.innerHTML='';
+  mergeFiles.forEach((f,i)=>{const el=document.createElement('div');el.className='merge-item';el.innerHTML=`<span class="mi-num">#${i+1}</span><span class="mi-name">${f.name}</span><span class="mi-size">${fmtBytes(f.size)}</span><button class="merge-remove" onclick="removeMergeFile(${i})">✕</button>`;list.appendChild(el);});
+  document.getElementById('ctrl-merge').style.display=mergeFiles.length>=2?'block':'none';
+}
+window.resetMerge=function(){mergeFiles=[];renderMergeList();['res-merge','prog-merge','log-merge'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('show');});const lb=document.getElementById('log-merge');if(lb)lb.innerHTML='';};
+window.runMerge=async function(){
+  if(!ffmpegReady){alert('FFmpeg cargando...');return;}
+  if(mergeFiles.length<2){alert('Agrega al menos 2 videos.');return;}
+  const btn=document.getElementById('btn-merge');btn.disabled=true;btn.textContent='⏳ Procesando...';
+  currentLog='merge';showProgress('merge');setProgress('merge',5,'Cargando archivos...');
+  try{
+    const fmt=document.getElementById('merge-format').value,outN=`output_merged.${fmt}`;
+    let txt='';
+    for(let i=0;i<mergeFiles.length;i++){const f=mergeFiles[i],ext=f.name.split('.').pop().toLowerCase(),n=`merge_${i}.${ext}`;await ffmpeg.writeFile(n,await fetchFile(f));txt+=`file '${n}'\n`;setProgress('merge',5+Math.round((i+1)/mergeFiles.length*40),`Cargando ${i+1}/${mergeFiles.length}...`);}
+    await ffmpeg.writeFile('concat.txt',new TextEncoder().encode(txt));setProgress('merge',50,'Uniendo...');
+    await ffmpeg.exec(['-f','concat','-safe','0','-i','concat.txt','-c','copy',outN]);setProgress('merge',97,'Finalizando...');
+    const data=await ffmpeg.readFile(outN),blob=new Blob([data.buffer],{type:`video/${fmt}`}),url=URL.createObjectURL(blob);
+    document.getElementById('dl-merge').href=url;document.getElementById('dl-merge').download=`videotools_merged.${fmt}`;
+    const rv=document.getElementById('res-vid-merge');rv.src=url;rv.style.display='block';
+    document.getElementById('res-merge-meta').textContent=`${mergeFiles.length} videos unidos · ${fmtBytes(blob.size)}`;
+    setProgress('merge',100,'✅ Completado');document.getElementById('res-merge').classList.add('show');
+    for(let i=0;i<mergeFiles.length;i++){const ext=mergeFiles[i].name.split('.').pop().toLowerCase();try{await ffmpeg.deleteFile(`merge_${i}.${ext}`);}catch(e){}}
+    try{await ffmpeg.deleteFile('concat.txt');await ffmpeg.deleteFile(outN);}catch(e){}
+  }catch(e){setProgress('merge',0,'❌ Error: '+e.message);appendLog('ERROR: '+e.message);}
+  btn.disabled=false;btn.textContent='🔗 Unir todos los videos';
+};
+
+// ══════════ CROP ══════════
+window.applyCropPreset=function(){
+  const v=document.getElementById('crop-preset').value,vid=document.getElementById('vid-crop');
+  const W=vid.videoWidth||1920,H=vid.videoHeight||1080;if(v==='custom')return;
+  const[rw,rh]=v.split(':').map(Number);let cw,ch;
+  if(rw/rh>W/H){cw=W;ch=Math.floor(W*rh/rw);}else{ch=H;cw=Math.floor(H*rw/rh);}
+  cw=cw%2===0?cw:cw-1;ch=ch%2===0?ch:ch-1;
+  document.getElementById('crop-w').value=cw;document.getElementById('crop-h').value=ch;
+  document.getElementById('crop-x').value=Math.floor((W-cw)/2);document.getElementById('crop-y').value=Math.floor((H-ch)/2);
+};
+window.runCrop=async function(){
+  if(!checkReady('crop'))return;
+  const btn=document.getElementById('btn-crop');btn.disabled=true;btn.textContent='⏳ Procesando...';
+  showProgress('crop');setProgress('crop',5,'Cargando...');
+  try{
+    const f=files['crop'],ext=f.name.split('.').pop().toLowerCase(),inN=`input.${ext}`,outN='output_crop.mp4';
+    await ffmpeg.writeFile(inN,await fetchFile(f));
+    let w=+document.getElementById('crop-w').value,h=+document.getElementById('crop-h').value;
+    const cx=document.getElementById('crop-x').value,cy=document.getElementById('crop-y').value;
+    w=w%2===0?w:w-1;h=h%2===0?h:h-1;
+    setProgress('crop',20,'Recortando...');
+    await ffmpeg.exec(['-i',inN,'-vf',`crop=${w}:${h}:${cx}:${cy}`,'-c:v','libx264','-crf','20','-c:a','aac',outN]);
+    setProgress('crop',97,'Finalizando...');
+    const data=await ffmpeg.readFile(outN),blob=new Blob([data.buffer],{type:'video/mp4'}),url=URL.createObjectURL(blob);
+    document.getElementById('dl-crop').href=url;document.getElementById('dl-crop').download='videotools_crop.mp4';
+    const rv=document.getElementById('res-vid-crop');rv.src=url;rv.style.display='block';
+    document.getElementById('res-crop-meta').textContent=`Resolución: ${w}×${h} · ${fmtBytes(blob.size)}`;
+    setProgress('crop',100,'✅ Completado');document.getElementById('res-crop').classList.add('show');
+    try{await ffmpeg.deleteFile(inN);await ffmpeg.deleteFile(outN);}catch(e){}
+  }catch(e){setProgress('crop',0,'❌ Error: '+e.message);appendLog('ERROR: '+e.message);}
+  btn.disabled=false;btn.textContent='📐 Recortar video';
+};
+
+// ══════════ RESOLUTION ══════════
+window.applyResPreset=function(){const v=document.getElementById('res-preset').value;if(v==='custom')return;const[w,h]=v.split(':');document.getElementById('res-w').value=w;document.getElementById('res-h').value=h;};
+window.runResolution=async function(){
+  if(!checkReady('resolution'))return;
+  const btn=document.getElementById('btn-resolution');btn.disabled=true;btn.textContent='⏳ Procesando...';
+  showProgress('resolution');setProgress('resolution',5,'Cargando...');
+  try{
+    const f=files['resolution'],ext=f.name.split('.').pop().toLowerCase(),inN=`input.${ext}`,outN='output_resolution.mp4';
+    await ffmpeg.writeFile(inN,await fetchFile(f));
+    let w=+document.getElementById('res-w').value,h=+document.getElementById('res-h').value;
+    w=w%2===0?w:w-1;h=h%2===0?h:h-1;
+    const crf=document.getElementById('res-crf').value,algo=document.getElementById('res-algo').value;
+    setProgress('resolution',20,'Escalando...');
+    await ffmpeg.exec(['-i',inN,'-vf',`scale=${w}:${h}:flags=${algo}`,'-c:v','libx264','-crf',crf,'-c:a','aac','-b:a','192k',outN]);
+    setProgress('resolution',97,'Finalizando...');
+    const data=await ffmpeg.readFile(outN),blob=new Blob([data.buffer],{type:'video/mp4'}),url=URL.createObjectURL(blob);
+    document.getElementById('dl-resolution').href=url;document.getElementById('dl-resolution').download=`videotools_${w}x${h}.mp4`;
+    const rv=document.getElementById('res-vid-resolution');rv.src=url;rv.style.display='block';
+    document.getElementById('res-resolution-meta').textContent=`Resolución: ${w}×${h} · ${fmtBytes(blob.size)}`;
+    setProgress('resolution',100,'✅ Completado');document.getElementById('res-resolution').classList.add('show');
+    try{await ffmpeg.deleteFile(inN);await ffmpeg.deleteFile(outN);}catch(e){}
+  }catch(e){setProgress('resolution',0,'❌ Error: '+e.message);appendLog('ERROR: '+e.message);}
+  btn.disabled=false;btn.textContent='🖥️ Cambiar resolución';
+};
+
+// ══════════ SPEED ══════════
+window.updateSpeedLabel=function(){
+  const v=parseFloat(document.getElementById('speed-slider').value);document.getElementById('speed-val').textContent=v+'×';
+  const d=[[0.25,'Cámara lenta extrema'],[0.5,'Slow motion'],[0.75,'Ligeramente lento'],[1,'Velocidad original'],[1.5,'Un poco más rápido'],[2,'Rápido'],[3,'Muy rápido'],[4,'Timelapse']];
+  document.getElementById('speed-desc').textContent=d.reduce((a,b)=>Math.abs(b[0]-v)<Math.abs(a[0]-v)?b:a)[1];
+  const dur=currentDuration['speed'];if(dur)document.getElementById('speed-new-dur').textContent=fmtDur(dur/v);
+};
+window.setSpeed=function(v){document.getElementById('speed-slider').value=v;updateSpeedLabel();};
+window.runSpeed=async function(){
+  if(!checkReady('speed'))return;
+  const btn=document.getElementById('btn-speed');btn.disabled=true;btn.textContent='⏳ Procesando...';
+  showProgress('speed');setProgress('speed',5,'Cargando...');
+  try{
+    const f=files['speed'],ext=f.name.split('.').pop().toLowerCase(),inN=`input.${ext}`,outN='output_speed.mp4';
+    await ffmpeg.writeFile(inN,await fetchFile(f));
+    const spd=parseFloat(document.getElementById('speed-slider').value),audioMode=document.getElementById('speed-audio').value;
+    const vpts=(1/spd).toFixed(4);let vf=`setpts=${vpts}*PTS`;
+    let args=['-i',inN];
+    if(audioMode==='mute'){args=args.concat(['-vf',vf,'-an']);}
+    else{let s=spd,atempo='';if(s<0.5)atempo=`atempo=0.5,atempo=${(s/0.5).toFixed(4)}`;else if(s>2)atempo=`atempo=2.0,atempo=${(s/2).toFixed(4)}`;else atempo=`atempo=${s.toFixed(4)}`;args=args.concat(['-vf',vf,'-af',atempo]);}
+    args=args.concat(['-c:v','libx264','-crf','22',outN]);
+    setProgress('speed',20,`Aplicando ${spd}×...`);await ffmpeg.exec(args);setProgress('speed',97,'Finalizando...');
+    const data=await ffmpeg.readFile(outN),blob=new Blob([data.buffer],{type:'video/mp4'}),url=URL.createObjectURL(blob);
+    document.getElementById('dl-speed').href=url;document.getElementById('dl-speed').download=`videotools_${spd}x.mp4`;
+    const rv=document.getElementById('res-vid-speed');rv.src=url;rv.style.display='block';
+    const orig=currentDuration['speed']||0;
+    document.getElementById('res-speed-meta').textContent=`Velocidad: ${spd}× · ${fmtDur(orig)} → ${fmtDur(orig/spd)} · ${fmtBytes(blob.size)}`;
+    setProgress('speed',100,'✅ Completado');document.getElementById('res-speed').classList.add('show');
+    try{await ffmpeg.deleteFile(inN);await ffmpeg.deleteFile(outN);}catch(e){}
+  }catch(e){setProgress('speed',0,'❌ Error: '+e.message);appendLog('ERROR: '+e.message);}
+  btn.disabled=false;btn.textContent='⚡ Aplicar velocidad';
+};
+</script>
+</body>
+</html>
