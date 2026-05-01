@@ -247,7 +247,20 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:2rem
 .loading-status{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--muted2);text-align:center;max-width:280px}
 
 /* Responsive */
-@media(max-width:768px){
+/* ── WATERMARK TOOL ── */
+.wm-canvas-wrap{position:relative;margin-top:1rem;border-radius:12px;overflow:hidden;background:#000;display:none;user-select:none}
+.wm-canvas-wrap.show{display:block}
+.wm-canvas-wrap video{width:100%;max-height:340px;display:block;pointer-events:none}
+#wm-canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.wm-zone-list{display:flex;flex-direction:column;gap:.5rem;margin-top:.8rem}
+.wm-zone-item{display:flex;align-items:center;gap:.8rem;background:var(--surface);border:1px solid rgba(255,214,10,.25);border-radius:8px;padding:.6rem 1rem;font-size:.82rem;font-family:'JetBrains Mono',monospace;color:var(--text)}
+.wm-zone-item .wz-num{color:#ffd60a;font-weight:700;min-width:20px}
+.wm-zone-item .wz-coords{flex:1;color:var(--muted2)}
+.wm-zone-remove{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.95rem;transition:color .2s}
+.wm-zone-remove:hover{color:var(--accent2)}
+.wm-instructions{background:rgba(255,214,10,.05);border:1px solid rgba(255,214,10,.2);border-radius:10px;padding:1rem 1.2rem;font-size:.85rem;color:var(--muted2);margin-top:1rem;line-height:1.7}
+.wm-instructions strong{color:#ffd60a}
+
   nav{padding:.8rem 1.2rem}
   .nav-tools{display:none}
   .hero{padding:3.5rem 1.2rem 2.5rem}
@@ -283,6 +296,7 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:2rem
     <button class="nav-tool-btn" onclick="goTool('crop')">📐 Crop</button>
     <button class="nav-tool-btn" onclick="goTool('resolution')">🖥️ Resolución</button>
     <button class="nav-tool-btn" onclick="goTool('speed')">⚡ Velocidad</button>
+    <button class="nav-tool-btn" onclick="goTool('watermark')" style="color:#ffd60a;border-color:rgba(255,214,10,.3)">🚫 Marca de agua</button>
   </div>
 </nav>
 
@@ -411,6 +425,20 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:2rem
         <li>0.25× hasta 4× de velocidad</li>
         <li>Audio con pitch corregido</li>
         <li>Vista previa de duración</li>
+      </ul>
+    </div>
+
+    <div class="home-card" onclick="goTool('watermark')" style="border-color:rgba(255,214,10,.2)">
+      <span class="hc-arrow">↗</span>
+      <span class="hc-icon">🚫</span>
+      <span class="hc-tag" style="background:rgba(255,214,10,.12);color:#ffd60a">POPULAR</span>
+      <h2>Eliminar marca de agua de video</h2>
+      <p>Selecciona visualmente la zona con la marca de agua arrastrando un rectángulo, y la difuminamos en todos los fotogramas. Sin bajar la resolución a 720p.</p>
+      <ul class="hc-features">
+        <li>Selector visual con vista previa</li>
+        <li>Blur o pixelado sobre la zona</li>
+        <li>Calidad original conservada (HD/4K)</li>
+        <li>Sin registro, sin límites</li>
       </ul>
     </div>
 
@@ -1109,6 +1137,118 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:2rem
       </div>
     </div>
 
+    <!-- WATERMARK -->
+    <div class="tool-panel" id="panel-watermark">
+      <div class="tool-seo-header">
+        <h1>Eliminar marca de agua de video gratis — sin bajar a 720p</h1>
+        <p class="tool-desc-seo">Dibuja un rectángulo sobre la zona de la marca de agua directamente en el video. La herramienta aplica un blur o pixelado sobre esa área en todos los fotogramas. La resolución del video se mantiene exactamente igual al original, sin la trampa de degradar a 720p.</p>
+        <div class="tool-kw-tags">
+          <span class="tool-kw-tag">eliminar marca de agua video gratis</span>
+          <span class="tool-kw-tag">quitar watermark video online</span>
+          <span class="tool-kw-tag">borrar logo de video gratis</span>
+          <span class="tool-kw-tag">difuminar zona video online</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Upload -->
+      <div class="dropzone" id="dz-watermark" ondragover="dzDrag(event,'watermark')" ondragleave="dzLeave('watermark')" ondrop="dzDrop(event,'watermark')">
+        <input type="file" accept="video/*" onchange="loadFile(this,'watermark')">
+        <span class="dz-icon">🚫</span>
+        <div class="dz-title">Arrastra tu video aquí</div>
+        <div class="dz-sub">o <span>haz clic para seleccionar</span> · MP4, MKV, MOV, AVI, WebM</div>
+      </div>
+
+      <div class="file-info" id="fi-watermark">
+        <span class="fi-icon">🎬</span>
+        <div><div class="fi-name" id="fi-watermark-name"></div><div class="fi-meta" id="fi-watermark-meta"></div></div>
+        <button class="fi-remove" onclick="removeFile('watermark');wmZones=[];renderWmZones()">✕</button>
+      </div>
+
+      <!-- Step 2: Visual selector -->
+      <div id="wm-selector-section" style="display:none">
+        <div class="wm-instructions">
+          <strong>✋ Cómo usar:</strong> Pausa el video en el fotograma donde se vea la marca de agua. Luego <strong>arrastra un rectángulo</strong> sobre la zona a difuminar. Puedes marcar varias zonas si hay más de una marca de agua.
+        </div>
+
+        <div class="wm-canvas-wrap show" id="wm-canvas-wrap">
+          <video id="vid-watermark" preload="metadata" style="width:100%;max-height:340px;display:block"
+            onloadedmetadata="wmVideoReady()" controls></video>
+          <canvas id="wm-canvas"></canvas>
+        </div>
+
+        <!-- Zone list -->
+        <div class="wm-zone-list" id="wm-zone-list"></div>
+
+        <div style="display:flex;gap:.6rem;margin-top:.8rem;flex-wrap:wrap">
+          <button onclick="wmClearAll()" style="background:none;border:1px solid var(--border2);color:var(--muted2);padding:.45rem 1rem;border-radius:8px;cursor:pointer;font-size:.82rem;font-family:'DM Sans',sans-serif;transition:all .2s" onmouseover="this.style.color='var(--accent2)'" onmouseout="this.style.color='var(--muted2)'">🗑 Borrar todas las zonas</button>
+          <span style="color:var(--muted2);font-size:.78rem;display:flex;align-items:center;font-family:'JetBrains Mono',monospace" id="wm-zone-count">0 zona(s) marcadas</span>
+        </div>
+
+        <div class="controls-box" style="margin-top:1.2rem">
+          <div class="ctrl-title">// configurar efecto</div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Tipo de efecto</span>
+            <select class="ctrl-select" id="wm-effect">
+              <option value="blur">Blur / difuminado</option>
+              <option value="pixelate">Pixelado (mosaico)</option>
+              <option value="black">Relleno negro</option>
+              <option value="white">Relleno blanco</option>
+            </select>
+          </div>
+          <div class="ctrl-row" id="wm-blur-row">
+            <span class="ctrl-label">Intensidad blur</span>
+            <input class="ctrl-input" type="range" id="wm-blur-strength" min="3" max="40" value="15" oninput="document.getElementById('wm-blur-val').textContent=this.value">
+            <span class="ctrl-value" id="wm-blur-val">15</span>
+          </div>
+          <div class="ctrl-row" id="wm-pixel-row" style="display:none">
+            <span class="ctrl-label">Tamaño píxel</span>
+            <input class="ctrl-input" type="range" id="wm-pixel-size" min="4" max="40" value="12" oninput="document.getElementById('wm-pixel-val').textContent=this.value">
+            <span class="ctrl-value" id="wm-pixel-val">12</span>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">Calidad salida</span>
+            <select class="ctrl-select" id="wm-quality">
+              <option value="18">Máxima (CRF 18)</option>
+              <option value="20" selected>Alta (CRF 20)</option>
+              <option value="23">Normal (CRF 23)</option>
+            </select>
+          </div>
+          <button class="action-btn" id="btn-watermark" onclick="runWatermark()" style="background:linear-gradient(135deg,#ffd60a,#ff9f43);color:#000">🚫 Eliminar marca de agua</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap" id="prog-watermark"><div class="progress-bar-bg"><div class="progress-bar" id="pb-watermark" style="background:linear-gradient(90deg,#ffd60a,#ff9f43)"></div></div><div class="progress-label" id="pl-watermark">Procesando...</div></div>
+      <div class="log-box" id="log-watermark"></div>
+
+      <div class="result-box" id="res-watermark">
+        <div class="result-icon">✅</div>
+        <div class="result-title" style="color:#ffd60a">MARCA DE AGUA ELIMINADA</div>
+        <div class="result-meta" id="res-watermark-meta"></div>
+        <video class="result-video" id="res-vid-watermark" controls></video><br>
+        <a class="download-btn" id="dl-watermark" download style="background:#ffd60a">⬇ Descargar video limpio</a>
+        <button class="new-file-btn" onclick="resetWatermark()">+ Nuevo video</button>
+      </div>
+
+      <div class="tool-faq">
+        <h2>Preguntas frecuentes — Eliminar marca de agua</h2>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Por qué otros sitios bajan la calidad a 720p al eliminar la marca de agua?<span class="faq-icon">+</span></button><div class="faq-a">Es intencional. Degradar la resolución te obliga a pagar por su plan premium para obtener HD. En VideoTools el procesamiento ocurre en tu navegador sin ningún servidor de por medio, por lo que no hay razón para limitar la calidad.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿El resultado se ve natural?<span class="faq-icon">+</span></button><div class="faq-a">Depende del tipo de contenido detrás de la marca. El blur con intensidad alta se integra bien en fondos con movimiento. En fondos simples y sólidos el relleno de color puede ser más limpio visualmente.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Puedo marcar varias zonas a la vez?<span class="faq-icon">+</span></button><div class="faq-a">Sí. Puedes dibujar múltiples rectángulos sobre el video y todos se procesarán simultáneamente en un solo paso de FFmpeg.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿La marca de agua se elimina en todo el video o solo en un fotograma?<span class="faq-icon">+</span></button><div class="faq-a">En todo el video. El filtro se aplica a todos los fotogramas desde el inicio hasta el final. Si la marca de agua aparece solo en ciertos momentos, puedes combinar esta herramienta con la de Cortar video.</div></div>
+        </div>
+      </div>
+      <div class="related-tools">
+        <h2>Otras herramientas</h2>
+        <div class="related-grid">
+          <div class="related-card" onclick="goTool('cut')"><div class="rc-icon">✂️</div><div class="rc-name">Cortar video</div></div>
+          <div class="related-card" onclick="goTool('crop')"><div class="rc-icon">📐</div><div class="rc-name">Recortar (crop)</div></div>
+          <div class="related-card" onclick="goTool('compress')"><div class="rc-icon">📦</div><div class="rc-name">Comprimir video</div></div>
+          <div class="related-card" onclick="goTool('resolution')"><div class="rc-icon">🖥️</div><div class="rc-name">Cambiar resolución</div></div>
+        </div>
+      </div>
+    </div>
+
   </div><!-- /workspace -->
 </div><!-- /page-tool -->
 
@@ -1192,6 +1332,7 @@ const toolMeta = {
   crop:{title:'Recortar video online gratis (crop) — 9:16, 1:1, 16:9 — VideoTools',desc:'Recorta tu video para TikTok, Instagram o YouTube gratis. Presets 9:16, 1:1, 16:9.',url:'recortar-video',breadcrumb:'Recortar video (crop)'},
   resolution:{title:'Cambiar resolución de video gratis — 4K, 1080p, 720p — VideoTools',desc:'Escala tu video a cualquier resolución sin límites. 4K, 1080p, 720p. Gratis.',url:'cambiar-resolucion-video',breadcrumb:'Cambiar resolución'},
   speed:{title:'Cambiar velocidad de video gratis — Slow motion y timelapse — VideoTools',desc:'Crea slow motion o timelapse gratis. 0.25× a 4×. Audio ajustado automáticamente.',url:'velocidad-video',breadcrumb:'Velocidad de video'},
+  watermark:{title:'Eliminar marca de agua de video gratis sin bajar a 720p — VideoTools',desc:'Difumina o pixela la marca de agua de tu video gratis. Calidad original conservada, sin límite de resolución.',url:'eliminar-marca-de-agua-video',breadcrumb:'Eliminar marca de agua'},
 };
 
 window.goHome = function(){
@@ -1229,8 +1370,8 @@ window.goTool = function(name){
 // ── Drop zone ──
 window.dzDrag=(e,t)=>{e.preventDefault();document.getElementById(`dz-${t}`).classList.add('drag');};
 window.dzLeave=t=>document.getElementById(`dz-${t}`).classList.remove('drag');
-window.dzDrop=(e,t)=>{e.preventDefault();dzLeave(t);const f=e.dataTransfer.files[0];if(f)processFile(f,t);};
-window.loadFile=(input,t)=>{if(input.files[0])processFile(input.files[0],t);};
+window.dzDrop=(e,t)=>{e.preventDefault();dzLeave(t);const f=e.dataTransfer.files[0];if(f){if(t==='watermark')window._wmInit(f);else processFile(f,t);}};
+window.loadFile=(input,t)=>{if(input.files[0]){if(t==='watermark')window._wmInit(input.files[0]);else processFile(input.files[0],t);}};
 
 function processFile(file,tool){
   files[tool]=file;
@@ -1510,6 +1651,141 @@ window.runSpeed=async function(){
     try{await ffmpeg.deleteFile(inN);await ffmpeg.deleteFile(outN);}catch(e){}
   }catch(e){setProgress('speed',0,'❌ Error: '+e.message);appendLog('ERROR: '+e.message);}
   btn.disabled=false;btn.textContent='⚡ Aplicar velocidad';
+};
+
+// ══════════ WATERMARK ══════════
+let wmZones=[];
+let wmDrawing=false, wmStart={x:0,y:0};
+let wmVideoNW=0, wmVideoNH=0;
+
+window.wmVideoReady=function(){
+  const vid=document.getElementById('vid-watermark');
+  wmVideoNW=vid.videoWidth; wmVideoNH=vid.videoHeight;
+  currentDuration['watermark']=vid.duration;
+  initWmCanvas();
+};
+
+function initWmCanvas(){
+  const canvas=document.getElementById('wm-canvas');
+  const vid=document.getElementById('vid-watermark');
+  const resize=()=>{canvas.width=vid.clientWidth;canvas.height=vid.clientHeight;drawWmZones();};
+  new ResizeObserver(resize).observe(vid); resize();
+
+  const getPos=(e,r)=>({x:e.clientX-r.left,y:e.clientY-r.top});
+  const getTPos=(e,r)=>({x:e.touches[0].clientX-r.left,y:e.touches[0].clientY-r.top});
+
+  canvas.addEventListener('mousedown',e=>{const r=canvas.getBoundingClientRect();wmDrawing=true;wmStart=getPos(e,r);});
+  canvas.addEventListener('mousemove',e=>{if(!wmDrawing)return;const r=canvas.getBoundingClientRect(),p=getPos(e,r);drawWmZones({x:wmStart.x,y:wmStart.y,w:p.x-wmStart.x,h:p.y-wmStart.y});});
+  canvas.addEventListener('mouseup',e=>{if(!wmDrawing)return;wmDrawing=false;const r=canvas.getBoundingClientRect(),p=getPos(e,r);addWmZone(wmStart,p,canvas);});
+  canvas.addEventListener('touchstart',e=>{e.preventDefault();const r=canvas.getBoundingClientRect();wmDrawing=true;wmStart=getTPos(e,r);},{passive:false});
+  canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!wmDrawing)return;const r=canvas.getBoundingClientRect(),p={x:e.touches[0].clientX-r.left,y:e.touches[0].clientY-r.top};drawWmZones({x:wmStart.x,y:wmStart.y,w:p.x-wmStart.x,h:p.y-wmStart.y});},{passive:false});
+  canvas.addEventListener('touchend',e=>{e.preventDefault();if(!wmDrawing)return;wmDrawing=false;const r=canvas.getBoundingClientRect(),t=e.changedTouches[0],p={x:t.clientX-r.left,y:t.clientY-r.top};addWmZone(wmStart,p,canvas);},{passive:false});
+}
+
+function addWmZone(start,end,canvas){
+  const raw={x:start.x,y:start.y,w:end.x-start.x,h:end.y-start.y};
+  const norm={x:raw.w<0?raw.x+raw.w:raw.x,y:raw.h<0?raw.y+raw.h:raw.y,w:Math.abs(raw.w),h:Math.abs(raw.h)};
+  if(norm.w<5||norm.h<5){drawWmZones();return;}
+  const sX=wmVideoNW/canvas.width,sY=wmVideoNH/canvas.height;
+  wmZones.push({x:Math.round(norm.x*sX),y:Math.round(norm.y*sY),w:Math.round(norm.w*sX),h:Math.round(norm.h*sY),dx:norm.x,dy:norm.y,dw:norm.w,dh:norm.h});
+  renderWmZones(); drawWmZones();
+}
+
+function drawWmZones(cur){
+  const canvas=document.getElementById('wm-canvas'),ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  wmZones.forEach((z,i)=>{
+    ctx.strokeStyle='#ffd60a';ctx.lineWidth=2;ctx.setLineDash([]);
+    ctx.strokeRect(z.dx,z.dy,z.dw,z.dh);
+    ctx.fillStyle='rgba(255,214,10,.15)';ctx.fillRect(z.dx,z.dy,z.dw,z.dh);
+    ctx.fillStyle='#ffd60a';ctx.font='bold 13px monospace';ctx.fillText(`#${i+1}`,z.dx+5,z.dy+16);
+  });
+  if(cur){
+    ctx.strokeStyle='#00e5ff';ctx.lineWidth=2;ctx.setLineDash([6,3]);
+    ctx.strokeRect(cur.x,cur.y,cur.w,cur.h);
+    ctx.fillStyle='rgba(0,229,255,.1)';ctx.fillRect(cur.x,cur.y,cur.w,cur.h);
+  }
+}
+
+window.renderWmZones=function(){
+  const list=document.getElementById('wm-zone-list');list.innerHTML='';
+  wmZones.forEach((z,i)=>{
+    const el=document.createElement('div');el.className='wm-zone-item';
+    el.innerHTML=`<span class="wz-num">#${i+1}</span><span class="wz-coords">X:${z.x} Y:${z.y} · ${z.w}×${z.h}px</span><button class="wm-zone-remove" onclick="wmRemoveZone(${i})">✕</button>`;
+    list.appendChild(el);
+  });
+  document.getElementById('wm-zone-count').textContent=`${wmZones.length} zona(s) marcada(s)`;
+};
+window.wmRemoveZone=function(i){wmZones.splice(i,1);renderWmZones();drawWmZones();};
+window.wmClearAll=function(){wmZones=[];renderWmZones();drawWmZones();};
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const sel=document.getElementById('wm-effect');
+  if(sel)sel.addEventListener('change',function(){
+    document.getElementById('wm-blur-row').style.display=this.value==='blur'?'flex':'none';
+    document.getElementById('wm-pixel-row').style.display=this.value==='pixelate'?'flex':'none';
+  });
+});
+
+window.runWatermark=async function(){
+  if(!ffmpegReady){alert('FFmpeg aún cargando.');return;}
+  if(!files['watermark']){alert('Selecciona un video.');return;}
+  if(wmZones.length===0){alert('Dibuja al menos una zona sobre la marca de agua.');return;}
+  const btn=document.getElementById('btn-watermark');btn.disabled=true;btn.textContent='⏳ Procesando...';
+  showProgress('watermark');setProgress('watermark',5,'Cargando archivo...');
+  try{
+    const f=files['watermark'],ext=f.name.split('.').pop().toLowerCase(),inN=`input.${ext}`,outN='output_wm.mp4';
+    await ffmpeg.writeFile(inN,await fetchFile(f));
+    const effect=document.getElementById('wm-effect').value,crf=document.getElementById('wm-quality').value;
+    let filterParts=[];
+    wmZones.forEach((z,i)=>{
+      const x=z.x,y=z.y,w=z.w%2===0?z.w:z.w+1,h=z.h%2===0?z.h:z.h+1;
+      const lin=i===0?'[0:v]':`[v${i}]`,lout=`[v${i+1}]`;
+      if(effect==='blur'){
+        const s=document.getElementById('wm-blur-strength').value;
+        filterParts.push(`${lin}split=2[bg${i}][fg${i}]`,`[fg${i}]crop=${w}:${h}:${x}:${y},gblur=sigma=${s}[bl${i}]`,`[bg${i}][bl${i}]overlay=${x}:${y}${lout}`);
+      }else if(effect==='pixelate'){
+        const ps=document.getElementById('wm-pixel-size').value;
+        filterParts.push(`${lin}split=2[bg${i}][fg${i}]`,`[fg${i}]crop=${w}:${h}:${x}:${y},scale=iw/${ps}:ih/${ps}:flags=neighbor,scale=${w}:${h}:flags=neighbor[px${i}]`,`[bg${i}][px${i}]overlay=${x}:${y}${lout}`);
+      }else{
+        const col=effect==='black'?'black':'white';
+        filterParts.push(`${lin}drawbox=x=${x}:y=${y}:w=${w}:h=${h}:color=${col}:t=fill${lout}`);
+      }
+    });
+    setProgress('watermark',20,'Aplicando filtro...');
+    await ffmpeg.exec(['-i',inN,'-filter_complex',filterParts.join(';'),'-map',`[v${wmZones.length}]`,'-map','0:a?','-c:v','libx264','-crf',crf,'-preset','fast','-c:a','copy',outN]);
+    setProgress('watermark',97,'Finalizando...');
+    const data=await ffmpeg.readFile(outN),blob=new Blob([data.buffer],{type:'video/mp4'}),url=URL.createObjectURL(blob);
+    document.getElementById('dl-watermark').href=url;document.getElementById('dl-watermark').download='videotools_sin_watermark.mp4';
+    const rv=document.getElementById('res-vid-watermark');rv.src=url;rv.style.display='block';
+    document.getElementById('res-watermark-meta').textContent=`${wmZones.length} zona(s) eliminada(s) · ${wmVideoNW}×${wmVideoNH} · ${fmtBytes(blob.size)}`;
+    setProgress('watermark',100,'✅ Completado');document.getElementById('res-watermark').classList.add('show');
+    try{await ffmpeg.deleteFile(inN);await ffmpeg.deleteFile(outN);}catch(e){}
+  }catch(e){setProgress('watermark',0,'❌ Error: '+e.message);appendLog('ERROR: '+e.message);}
+  btn.disabled=false;btn.textContent='🚫 Eliminar marca de agua';
+};
+
+window.resetWatermark=function(){
+  files['watermark']=null;wmZones=[];
+  document.getElementById('fi-watermark').classList.remove('show');
+  document.getElementById('dz-watermark').style.display='';
+  document.getElementById('wm-selector-section').style.display='none';
+  ['res-watermark','prog-watermark','log-watermark'].forEach(id=>document.getElementById(id).classList.remove('show'));
+  document.getElementById('log-watermark').innerHTML='';
+  renderWmZones();setProgress('watermark',0,'Procesando...');
+};
+
+// Patch processFile to handle watermark special init
+const _pf = processFile;
+window._wmInit = function(file){
+  files['watermark']=file;
+  document.getElementById(`fi-watermark-name`).textContent=file.name;
+  document.getElementById(`fi-watermark-meta`).textContent=`${fmtBytes(file.size)} · ${file.type||'video'}`;
+  document.getElementById('fi-watermark').classList.add('show');
+  document.getElementById('dz-watermark').style.display='none';
+  document.getElementById('wm-selector-section').style.display='block';
+  const vid=document.getElementById('vid-watermark');
+  vid.src=URL.createObjectURL(file);
 };
 </script>
 </body>
